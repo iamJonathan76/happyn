@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:happyn/core/theme/app_text.dart';
 import 'package:happyn/core/theme/app_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -39,7 +40,7 @@ class EventListCard extends ConsumerWidget {
 
     return GestureDetector(
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => EventDetailScreen(event: ev)),
+        AppPageRoute(builder: (_) => EventDetailScreen(event: ev)),
       ),
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),

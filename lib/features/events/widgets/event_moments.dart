@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:happyn/core/providers/social_provider.dart';
@@ -103,7 +104,7 @@ class EventMoments extends ConsumerWidget {
     int initialIndex = 0,
   }) {
     Navigator.of(context).push(
-      MaterialPageRoute(
+      AppPageRoute(
         builder: (_) => _EventMomentsScreen(
           eventId: eventId,
           initialIndex: initialIndex,

@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:happyn/core/config/observability.dart';
@@ -47,7 +48,7 @@ class _NewMessageScreenState extends ConsumerState<NewMessageScreen> {
       if (!mounted) return;
       // pushReplacement : revenir depuis le fil ramène à la LISTE Messages, pas
       // à ce sélecteur — il a fait son travail.
-      Navigator.of(context).pushReplacement(MaterialPageRoute(
+      Navigator.of(context).pushReplacement(AppPageRoute(
         builder: (_) => DirectMessageThreadScreen(
           conversationId: convId,
           recipientName: p.displayName,

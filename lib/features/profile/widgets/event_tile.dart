@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:happyn/core/theme/app_text.dart';
 import 'package:happyn/core/theme/app_colors.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -26,7 +27,7 @@ class EventTile extends StatelessWidget {
 
     return GestureDetector(
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => EventDetailScreen(event: event)),
+        AppPageRoute(builder: (_) => EventDetailScreen(event: event)),
       ),
       child: Container(
       margin: const EdgeInsets.only(bottom: 10),

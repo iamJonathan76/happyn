@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -132,12 +133,12 @@ class _PostCardState extends ConsumerState<PostCard> {
     // rien. On explique, et on emmene la ou le code se saisit.
     if (ev == null) {
       showAppSnack(context, AppLocalizations.of(context).privateEventNeedsCode);
-      Navigator.of(context).push(MaterialPageRoute(
+      Navigator.of(context).push(AppPageRoute(
           builder: (_) => const JoinPrivateEventScreen()));
       return;
     }
     Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => EventDetailScreen(event: ev)),
+      AppPageRoute(builder: (_) => EventDetailScreen(event: ev)),
     );
   }
 
@@ -465,7 +466,7 @@ class _PostCardState extends ConsumerState<PostCard> {
           // L'auteur mene a son profil : c'est le point d'entree du graphe
           // social — sans lui, personne ne peut suivre personne.
           GestureDetector(
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(
+            onTap: () => Navigator.of(context).push(AppPageRoute(
                 builder: (_) =>
                     ProfileScreen(userId: _p['author_id'] as String))),
             behavior: HitTestBehavior.opaque,
@@ -486,7 +487,7 @@ class _PostCardState extends ConsumerState<PostCard> {
           ),
           Expanded(
             child: GestureDetector(
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+              onTap: () => Navigator.of(context).push(AppPageRoute(
                   builder: (_) =>
                       ProfileScreen(userId: _p['author_id'] as String))),
               behavior: HitTestBehavior.opaque,
@@ -856,7 +857,7 @@ class _PostVideoState extends ConsumerState<_PostVideo> {
     if (signed == null) return;
     // Plein écran = avec le son. On mémorise ce choix pour le fil.
     ref.read(feedVideoMutedProvider.notifier).state = false;
-    Navigator.of(context).push(MaterialPageRoute(
+    Navigator.of(context).push(AppPageRoute(
       builder: (_) => PostVideoFullScreen(
         signedUrl: signed,
         posterUrl: widget.posterUrl,

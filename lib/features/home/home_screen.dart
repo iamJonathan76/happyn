@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'widgets/hero_event_card.dart';
 import 'package:happyn/core/theme/app_text.dart';
@@ -92,7 +93,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       body: Stack(children: [
-        RefreshIndicator(
+        // Glisser-vers-Messages PLEINE LARGEUR (façon Instagram) : on tire
+        // horizontalement depuis n'importe ou dans le fil et le panneau suit le
+        // doigt. Pas un calque par-dessus (il volerait les carrousels), mais un
+        // detecteur SOUS le contenu : la resolution de gestes de Flutter laisse
+        // alors le scrollable horizontal interne (carrousel « Bientot », chips)
+        // gagner SA zone, et n'ouvre Messages que la ou il n'y a rien d'horizontal
+        // dessous — les posts, les vides. Verifie au doigt : carrousel defile,
+        // post ouvre Messages, defilement vertical intact.
+        GestureDetector(
+          onHorizontalDragUpdate: _msgDragUpdate,
+          onHorizontalDragEnd: _msgDragEnd,
+          onHorizontalDragCancel: _panel.close,
+          child: RefreshIndicator(
         color: AppColors.primary,
         backgroundColor: AppColors.card,
         onRefresh: _refresh,
@@ -117,7 +130,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
       ),
-        _rightEdgeToMessages(),
+        ),
       ]),
     );
   }
@@ -126,37 +139,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   /// glisse-depuis-la-droite que le geste de bord, en version non interactive.
   void _openMessages() => _panel.open();
 
-  /// Bande etroite collee au BORD DROIT : on la TIRE vers la gauche et le
-  /// panneau Messages suit le doigt en 1:1 — on peut s'arreter au milieu,
-  /// revenir en arriere, ou continuer. Au relacher, il se regle (ouvre ou
-  /// referme) selon la position atteinte et la vitesse. Marche depuis n'importe
-  /// ou dans le fil, meme scrolle a fond. Au bord seulement, pour ne pas voler
-  /// les gestes horizontaux des carrousels du centre.
-  Widget _rightEdgeToMessages() => Positioned(
-        top: 0,
-        bottom: 0,
-        right: 0,
-        width: 24,
-        child: GestureDetector(
-          behavior: HitTestBehavior.translucent,
-          onHorizontalDragUpdate: (d) {
-            final w = MediaQuery.of(context).size.width;
-            final c = _panel.controller;
-            // Tirer vers la gauche = primaryDelta negatif = on ouvre.
-            c.value = (c.value - d.primaryDelta! / w).clamp(0.0, 1.0);
-          },
-          onHorizontalDragEnd: (d) {
-            // Passe la moitie, OU lache d'un geste franc vers la gauche → ouvre.
-            if (_panel.controller.value > 0.5 ||
-                (d.primaryVelocity ?? 0) < -700) {
-              _panel.open();
-            } else {
-              _panel.close();
-            }
-          },
-          onHorizontalDragCancel: () => _panel.close(),
-        ),
-      );
+  // Handlers du glisser-vers-Messages, factorises pour servir au geste pleine
+  // largeur comme a la bande de bord. Tirer vers la gauche (primaryDelta negatif)
+  // ouvre ; au relacher, ca se regle selon position/vitesse.
+  void _msgDragUpdate(DragUpdateDetails d) {
+    final w = MediaQuery.of(context).size.width;
+    final c = _panel.controller;
+    c.value = (c.value - d.primaryDelta! / w).clamp(0.0, 1.0);
+  }
+
+  void _msgDragEnd(DragEndDetails d) {
+    if (_panel.controller.value > 0.5 || (d.primaryVelocity ?? 0) < -700) {
+      _panel.open();
+    } else {
+      _panel.close();
+    }
+  }
 
   /// La barre du haut — salutation + actions + recherche — se cache quand on
   /// descend et revient dès qu'on remonte, pour laisser le contenu respirer.
@@ -214,7 +212,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 button: true,
                 label: AppLocalizations.of(context).findPeople,
                 child: GestureDetector(
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                  onTap: () => Navigator.of(context).push(AppPageRoute(
                       builder: (_) => const PeopleSearchScreen())),
                   child: Container(
                     width: 36,
@@ -233,7 +231,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               const SizedBox(width: 8),
               GestureDetector(
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                onTap: () => Navigator.of(context).push(AppPageRoute(
                     builder: (_) => const NotificationsScreen())),
                 child: Stack(
                   clipBehavior: Clip.none,

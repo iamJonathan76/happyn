@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'widgets/sliver_tab_bar.dart';
 import 'widgets/event_tile.dart';
@@ -108,7 +109,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   void _openFollows(FollowListKind kind) {
     Navigator.of(context).push(
-      MaterialPageRoute(
+      AppPageRoute(
         builder: (_) =>
             FollowListScreen(userId: _uid, title: _userName, initial: kind),
       ),
@@ -174,7 +175,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         child: GestureDetector(
                           onTap: () => _isMe
                               ? Navigator.of(context).push(
-                                  MaterialPageRoute(
+                                  AppPageRoute(
                                     builder: (_) => const SettingsScreen(),
                                   ),
                                 )
@@ -341,7 +342,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ? GestureDetector(
                           onTap: () async {
                             await Navigator.of(context).push(
-                              MaterialPageRoute(
+                              AppPageRoute(
                                 builder: (_) => const EditProfileScreen(),
                               ),
                             );
@@ -461,7 +462,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         final p = posts[i];
         return GestureDetector(
           onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(
+            AppPageRoute(
               builder: (_) => UserMomentsScreen(
                 userId: _uid,
                 initialPostId: p['id'] as String,
@@ -674,7 +675,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       final conversationId = await startDirectConversation(_uid);
       if (!mounted) return;
       await Navigator.of(context).push(
-        MaterialPageRoute(
+        AppPageRoute(
           builder: (_) => DirectMessageThreadScreen(
             conversationId: conversationId,
             recipientName: _userName,

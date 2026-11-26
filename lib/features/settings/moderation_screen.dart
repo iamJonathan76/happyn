@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -554,7 +555,7 @@ class _ReportCardState extends ConsumerState<_ReportCard> {
       if (!mounted) return;
       setState(() => _busy = false);
       if (data is Map) {
-        await Navigator.of(context).push(MaterialPageRoute(
+        await Navigator.of(context).push(AppPageRoute(
           builder: (_) =>
               EventDetailScreen(event: Map<String, dynamic>.from(data)),
         ));
@@ -581,7 +582,7 @@ class _ReportCardState extends ConsumerState<_ReportCard> {
       final conversationId = await startDirectConversation(recipient);
       if (!mounted) return;
       setState(() => _busy = false);
-      await Navigator.of(context).push(MaterialPageRoute(
+      await Navigator.of(context).push(AppPageRoute(
         builder: (_) => DirectMessageThreadScreen(
           conversationId: conversationId,
           recipientName: (_r['author_name'] as String?)?.trim() ?? '',

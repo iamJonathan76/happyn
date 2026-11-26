@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:happyn/core/theme/app_text.dart';
 import 'package:happyn/features/events/rate_event_screen.dart';
 import 'package:happyn/features/settings/payouts_admin_screen.dart';
@@ -59,7 +60,7 @@ class NotificationsScreen extends ConsumerWidget {
           .eq('id', eventId)
           .maybeSingle();
       if (row != null && context.mounted) {
-        Navigator.of(context).push(MaterialPageRoute(
+        Navigator.of(context).push(AppPageRoute(
             builder: (_) => rate
                 ? RateEventScreen(event: Map<String, dynamic>.from(row))
                 : EventDetailScreen(event: Map<String, dynamic>.from(row))));
@@ -88,7 +89,7 @@ class NotificationsScreen extends ConsumerWidget {
             context, AppLocalizations.of(context).sharedContentUnavailable);
         return;
       }
-      Navigator.of(context).push(MaterialPageRoute(
+      Navigator.of(context).push(AppPageRoute(
           builder: (_) =>
               PostViewScreen(post: Map<String, dynamic>.from(row))));
     } catch (e, st) {
@@ -324,7 +325,7 @@ class NotificationsScreen extends ConsumerWidget {
         // d'événement, et la laisser inerte serait pire que de ne rien
         // notifier du tout.
         if (conversationId != null) {
-          Navigator.of(context).push(MaterialPageRoute(
+          Navigator.of(context).push(AppPageRoute(
             builder: (_) => DirectMessageThreadScreen(
               conversationId: conversationId,
               // Le titre de la notification EST le nom de l'expéditeur.
@@ -334,12 +335,12 @@ class NotificationsScreen extends ConsumerWidget {
             ),
           ));
         } else if (type == 'payout_review') {
-          Navigator.of(context).push(MaterialPageRoute(
+          Navigator.of(context).push(AppPageRoute(
               builder: (_) => const PayoutsAdminScreen()));
         } else if (type == 'payout_held' || type == 'payout_paid') {
           // Les deux mènent l'organisateur à « Mes revenus » : c'est là qu'il
           // voit l'état du versement et le compte à rebours de la retenue.
-          Navigator.of(context).push(MaterialPageRoute(
+          Navigator.of(context).push(AppPageRoute(
               builder: (_) => const OrganizerDashboardScreen()));
         } else if (type == 'rate_event' && eventId != null) {
           _openEvent(context, eventId, rate: true);

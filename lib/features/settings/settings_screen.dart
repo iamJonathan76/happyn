@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:happyn/core/config/observability.dart';
 import 'package:happyn/core/theme/app_text.dart';
@@ -59,7 +60,7 @@ class SettingsScreen extends ConsumerWidget {
           // ── Account ───────────────────────────────────────────────
           _section(l.sectionAccount),
           _tile(context, Icons.person_outline, l.editProfile,
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+              onTap: () => Navigator.of(context).push(AppPageRoute(
                   builder: (_) => const EditProfileScreen()))),
           _languageTile(context, ref, l),
 
@@ -71,7 +72,7 @@ class SettingsScreen extends ConsumerWidget {
           // l'utilisateur a ne plus lire les libelles.
           _section(l.sectionSocial),
           _tile(context, Icons.block, l.blockedUsers,
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+              onTap: () => Navigator.of(context).push(AppPageRoute(
                   builder: (_) => const BlockedUsersScreen()))),
 
           // ── Notifications ─────────────────────────────────────────
@@ -87,7 +88,7 @@ class SettingsScreen extends ConsumerWidget {
           _section(l.locationSection),
           _row(Icons.my_location_outlined, l.changeLocation,
               trailing: Text(_locationSummary(ref, l), style: AppText.small),
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+              onTap: () => Navigator.of(context).push(AppPageRoute(
                   builder: (_) => const NearYouScreen()))),
 
           // ── Mon activité ──────────────────────────────────────────
@@ -95,12 +96,12 @@ class SettingsScreen extends ConsumerWidget {
           // « historique » qui serait le meme ecran.
           _section(l.sectionMyActivity),
           _tile(context, Icons.confirmation_number_outlined, l.myTicketsTitle,
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+              onTap: () => Navigator.of(context).push(AppPageRoute(
                   builder: (_) => const MyTicketsScreen()))),
           // Le pendant organisateur de « Mes billets ». Il manquait : acheter
           // avait sa porte d'entree, organiser n'en avait aucune.
           _tile(context, Icons.event_note_outlined, l.myEventsTitle,
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+              onTap: () => Navigator.of(context).push(AppPageRoute(
                   builder: (_) => const MyEventsScreen()))),
 
           // ── Outils organisateur ───────────────────────────────────
@@ -111,10 +112,10 @@ class SettingsScreen extends ConsumerWidget {
           // encore rien vendu.
           _section(l.sectionOrganizerTools),
           _tile(context, Icons.insights_outlined, l.dashTitle,
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+              onTap: () => Navigator.of(context).push(AppPageRoute(
                   builder: (_) => const OrganizerDashboardScreen()))),
           _tile(context, Icons.account_balance_wallet_outlined, l.payouts,
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+              onTap: () => Navigator.of(context).push(AppPageRoute(
                   builder: (_) => const PayoutsScreen()))),
 
           // ── Modération (administrateurs) ──────────────────────────
@@ -125,13 +126,13 @@ class SettingsScreen extends ConsumerWidget {
           if (ref.watch(isAdminProvider).asData?.value == true) ...[
             _section(l.moderation),
             _tile(context, Icons.shield_outlined, l.moderationQueue,
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                onTap: () => Navigator.of(context).push(AppPageRoute(
                     builder: (_) => const ModerationScreen()))),
             _tile(context, Icons.payments_outlined, l.payoutsAdminTitle,
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                onTap: () => Navigator.of(context).push(AppPageRoute(
                     builder: (_) => const PayoutsAdminScreen()))),
             _tile(context, Icons.construction_rounded, l.appStatusTitle,
-                onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                onTap: () => Navigator.of(context).push(AppPageRoute(
                     builder: (_) => const AppStatusScreen()))),
           ],
 
@@ -197,7 +198,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   void _deleteAccount(BuildContext context) {
-    Navigator.of(context).push(MaterialPageRoute(
+    Navigator.of(context).push(AppPageRoute(
         builder: (_) => const DeleteAccountScreen()));
   }
 
@@ -262,7 +263,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget _legal(
           BuildContext context, IconData icon, String label, String docId) =>
       _row(icon, label,
-          onTap: () => Navigator.of(context).push(MaterialPageRoute(
+          onTap: () => Navigator.of(context).push(AppPageRoute(
               builder: (_) => LegalPageScreen(docId: docId))),
           trailing: _chevron());
 

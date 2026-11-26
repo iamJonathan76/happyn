@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -174,7 +175,7 @@ class TicketMessageCard extends ConsumerWidget {
           if (ticket != null && event != null && type != null) ...[
             const SizedBox(height: 12),
             GestureDetector(
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+              onTap: () => Navigator.of(context).push(AppPageRoute(
                 builder: (_) => QrTicketScreen(
                   ticket: ticket,
                   event: event,

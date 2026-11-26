@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:happyn/core/theme/app_text.dart';
@@ -107,7 +108,7 @@ class _EventRow extends StatelessWidget {
     final cover = (event['image_url'] ?? '') as String;
 
     return GestureDetector(
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(
+      onTap: () => Navigator.of(context).push(AppPageRoute(
           builder: (_) => OrganizerEventScreen(event: event))),
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),

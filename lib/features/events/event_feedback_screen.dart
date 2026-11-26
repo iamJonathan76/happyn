@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:happyn/core/providers/rating_provider.dart';
 import 'package:happyn/core/theme/app_colors.dart';
@@ -56,7 +57,7 @@ class EventFeedbackEntry extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
       child: GestureDetector(
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+        onTap: () => Navigator.of(context).push(AppPageRoute(
             builder: (_) => EventFeedbackScreen(event: event))),
         child: Container(
           padding: const EdgeInsets.all(16),

@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:happyn/core/config/observability.dart';
@@ -306,7 +307,7 @@ class RateEventPrompt extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: 20),
       child: GestureDetector(
         onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => RateEventScreen(event: event))),
+            AppPageRoute(builder: (_) => RateEventScreen(event: event))),
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(

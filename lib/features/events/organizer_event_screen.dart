@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:happyn/core/payments/pricing.dart';
@@ -83,7 +84,7 @@ class _OrganizerEventScreenState extends ConsumerState<OrganizerEventScreen> {
           body: l.payoutsNeededPublishBody, confirmLabel: l.payoutsSetUp);
       if (go && mounted) {
         await Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const PayoutsScreen()));
+            AppPageRoute(builder: (_) => const PayoutsScreen()));
       }
       return;
     }
@@ -108,7 +109,7 @@ class _OrganizerEventScreenState extends ConsumerState<OrganizerEventScreen> {
   }
 
   Future<void> _edit() async {
-    await Navigator.of(context).push(MaterialPageRoute(
+    await Navigator.of(context).push(AppPageRoute(
         builder: (_) => CreateEventScreen(event: widget.event)));
     if (!mounted) return;
     ref.invalidate(eventsProvider);
@@ -735,7 +736,7 @@ class _OrganizerEventScreenState extends ConsumerState<OrganizerEventScreen> {
 
   Widget _scanButton(AppLocalizations l) => GestureDetector(
         onTap: () async {
-          await Navigator.of(context).push(MaterialPageRoute(
+          await Navigator.of(context).push(AppPageRoute(
               builder: (_) => ScannerScreen(event: widget.event)));
           // Au retour, les entrees ont change : sans ca, l'organisateur
           // regarderait un compteur fige pendant toute la soiree.

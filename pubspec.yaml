@@ -99,6 +99,7 @@ dependencies:
   image_cropper: ^12.2.1
   crypto: ^3.0.7
   sign_in_with_apple: ^8.2.0
+  swipeable_page_route: ^0.4.8
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:happyn/core/providers/user_profile_provider.dart';
@@ -140,9 +141,32 @@ class _MainShellState extends ConsumerState<MainShell>
                   child: const ColoredBox(color: Colors.black),
                 ),
               ),
+              // Refermer au doigt : on tire le panneau vers la DROITE et il suit
+              // en 1:1 (miroir exact du geste de bord qui l'ouvre depuis
+              // l'accueil). Même formule — tirer a droite = primaryDelta positif
+              // = la valeur baisse = ça referme. La liste defile verticalement,
+              // donc le drag horizontal est libre ; ses seuls gestes sont des
+              // appuis longs, jamais horizontaux. Au relacher, ca se regle.
               Transform.translate(
                 offset: Offset(w * (1 - v), 0),
-                child: child,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onHorizontalDragUpdate: (d) {
+                    _msg.value =
+                        (_msg.value - d.primaryDelta! / w).clamp(0.0, 1.0);
+                  },
+                  onHorizontalDragEnd: (d) {
+                    // Repasse sous la moitie, OU lache d'un geste franc vers la
+                    // DROITE → referme ; sinon il revient ouvert.
+                    if (_msg.value < 0.5 || (d.primaryVelocity ?? 0) > 700) {
+                      _closeMessages();
+                    } else {
+                      _openMessages();
+                    }
+                  },
+                  onHorizontalDragCancel: _openMessages,
+                  child: child,
+                ),
               ),
             ]),
           );
@@ -181,7 +205,7 @@ class _MainShellState extends ConsumerState<MainShell>
     );
 
     if (!mounted || choice == null) return;
-    await Navigator.of(context).push(MaterialPageRoute(
+    await Navigator.of(context).push(AppPageRoute(
       builder: (_) => choice == 'event'
           ? const CreateEventScreen()
           : const CreatePostScreen(),

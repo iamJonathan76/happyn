@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:happyn/core/providers/auth_provider.dart';
@@ -307,7 +308,7 @@ class _CommentRow extends StatelessWidget {
             // L'auteur mène à son profil, comme sur une publication.
             GestureDetector(
               onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(
+                AppPageRoute(
                   builder: (_) => ProfileScreen(userId: authorId),
                 ),
               ),

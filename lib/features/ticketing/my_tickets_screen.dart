@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'widgets/ticket_card.dart';
 import 'package:happyn/core/theme/app_text.dart';
 import 'package:happyn/core/theme/app_colors.dart';
@@ -140,7 +141,7 @@ class _MyTicketsScreenState extends ConsumerState<MyTicketsScreen> {
     final ticketType = ticket['ticket_types'] as Map<String, dynamic>? ?? {};
 
     Navigator.of(context).push(
-      MaterialPageRoute(
+      AppPageRoute(
         builder: (_) => QrTicketScreen(
           ticket: ticket,
           event: event,

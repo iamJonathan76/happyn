@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:happyn/core/navigation/app_page_route.dart';
 
 import 'package:flutter/material.dart';
 import 'package:happyn/core/config/observability.dart';
@@ -24,7 +25,7 @@ Future<void> routeAfterAuth(BuildContext context) async {
   if (!context.mounted) return;
   if (pending != null && pending.isNotEmpty) {
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(
+      AppPageRoute(
           builder: (_) =>
               ConsentScreen(docs: pending, onDone: routeAfterAuth)),
       (_) => false,
@@ -36,7 +37,7 @@ Future<void> routeAfterAuth(BuildContext context) async {
   // s'applique. Cas de toute inscription par Google.
   if (BirthDateScreen.isMissing()) {
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(
+      AppPageRoute(
           builder: (_) => const BirthDateScreen(onDone: routeAfterAuth)),
       (_) => false,
     );
@@ -67,7 +68,7 @@ Future<void> routeAfterAuth(BuildContext context) async {
     Navigator.of(context).pushNamedAndRemoveUntil('/home', (_) => false);
   } else {
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const CompleteProfileScreen()),
+      AppPageRoute(builder: (_) => const CompleteProfileScreen()),
       (_) => false,
     );
   }

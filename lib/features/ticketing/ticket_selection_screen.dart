@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:happyn/core/widgets/app_form.dart';
 import 'package:happyn/core/theme/app_text.dart';
 import 'package:happyn/core/theme/app_colors.dart';
@@ -194,7 +195,7 @@ class _TicketSelectionScreenState
 
         if (mounted) {
           Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
+            AppPageRoute(
               builder: (_) => QrTicketScreen(
                 ticket: tickets.first,
                 event: widget.event,
@@ -235,7 +236,7 @@ class _TicketSelectionScreenState
       // 3. Paiement OK -> l'émission se fait via webhook ; on poll le ticket.
       if (mounted) {
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
+          AppPageRoute(
             builder: (_) => PaymentProcessingScreen(
               paymentIntentId: paymentIntentId!,
               event: widget.event,
@@ -253,7 +254,7 @@ class _TicketSelectionScreenState
       if (clientSecret != null && await _paymentWentThrough(clientSecret)) {
         if (mounted) {
           Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
+            AppPageRoute(
               builder: (_) => PaymentProcessingScreen(
                 paymentIntentId: paymentIntentId!,
                 event: widget.event,

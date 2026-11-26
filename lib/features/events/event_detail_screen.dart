@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:happyn/core/widgets/app_form.dart';
 import 'package:happyn/core/theme/app_text.dart';
 import 'package:happyn/core/theme/app_colors.dart';
@@ -57,7 +58,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
       position: PopupMenuPosition.under,
       onSelected: (v) {
         if (v == 'manage') {
-          Navigator.of(context).push(MaterialPageRoute(
+          Navigator.of(context).push(AppPageRoute(
               builder: (_) => OrganizerEventScreen(event: widget.event)));
         }
         if (v == 'moment') {
@@ -92,7 +93,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
   }
 
   Future<void> _shareMoment(String eventId) async {
-    await Navigator.of(context).push(MaterialPageRoute(
+    await Navigator.of(context).push(AppPageRoute(
         builder: (_) => CreatePostScreen(initialEventId: eventId)));
     if (!mounted) return;
     ref.invalidate(discoverFeedProvider);
@@ -399,7 +400,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
                                       onTap: () async {
                                         final result =
                                             await Navigator.of(context).push(
-                                          MaterialPageRoute(
+                                          AppPageRoute(
                                             builder: (_) =>
                                                 CreateEventScreen(event: ev),
                                           ),
@@ -742,7 +743,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
                           ? null
                           : () {
                               Navigator.of(context).push(
-                                MaterialPageRoute(
+                                AppPageRoute(
                                   builder: (_) => isOrganizer
                                       ? ScannerScreen(event: ev)
                                       : TicketSelectionScreen(event: ev),
@@ -845,7 +846,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
       padding: const EdgeInsets.only(top: 14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
-        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+        onTap: () => Navigator.of(context).push(AppPageRoute(
             builder: (_) => ProfileScreen(userId: organizerId))),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 6),

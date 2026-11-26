@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:happyn/core/theme/app_text.dart';
 import 'package:happyn/core/theme/app_colors.dart';
 
@@ -67,7 +68,7 @@ class _PaymentProcessingScreenState
         ref.invalidate(notificationsProvider); // notif « billet confirmé »
         if (!mounted) return;
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
+          AppPageRoute(
             builder: (_) => QrTicketScreen(
               ticket: list.first,
               event: widget.event,

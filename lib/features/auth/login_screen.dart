@@ -1,4 +1,5 @@
 import 'package:flutter/gestures.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:happyn/features/settings/legal_page_screen.dart';
 import 'package:happyn/core/widgets/app_form.dart';
@@ -420,7 +421,7 @@ class _LoginScreenState extends State<LoginScreen> {
         text: text,
         style: const TextStyle(color: AppColors.lavender),
         recognizer: TapGestureRecognizer()
-          ..onTap = () => Navigator.of(context).push(MaterialPageRoute(
+          ..onTap = () => Navigator.of(context).push(AppPageRoute(
                 builder: (_) => LegalPageScreen(docId: docId),
               )),
       );

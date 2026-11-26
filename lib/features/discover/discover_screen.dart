@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:happyn/core/theme/app_text.dart';
 import 'package:happyn/core/theme/app_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -151,7 +152,7 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
                 // Accès aux events privés via code d'invitation
                 GestureDetector(
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
+                    AppPageRoute(
                         builder: (_) => const JoinPrivateEventScreen()),
                   ),
                   child: Container(

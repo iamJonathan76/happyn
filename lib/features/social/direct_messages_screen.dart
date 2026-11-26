@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -45,7 +46,7 @@ class _DirectMessagesScreenState extends ConsumerState<DirectMessagesScreen> {
   /// porte que la base ouvre). Au retour, on rafraichit la liste.
   void _newMessage() {
     Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => const NewMessageScreen()))
+        .push(AppPageRoute(builder: (_) => const NewMessageScreen()))
         .then((_) {
       ref.invalidate(directConversationsProvider);
       ref.invalidate(unreadConversationIdsProvider);
@@ -147,7 +148,7 @@ class _DirectMessagesScreenState extends ConsumerState<DirectMessagesScreen> {
                     return InkWell(
                       onTap: () async {
                         await Navigator.of(context).push(
-                          MaterialPageRoute(
+                          AppPageRoute(
                             builder: (_) => DirectMessageThreadScreen(
                               conversationId: convId,
                               recipientName: title,
@@ -515,7 +516,7 @@ class _DirectMessageThreadScreenState
       tooltip: l.conversationOptions,
       onSelected: (v) async {
         if (v == 'profile') {
-          await Navigator.of(context).push(MaterialPageRoute(
+          await Navigator.of(context).push(AppPageRoute(
               builder: (_) => ProfileScreen(userId: peerId)));
         } else if (v == 'report') {
           await showReportSheet(context, targetType: 'user', targetId: peerId);

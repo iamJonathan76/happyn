@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:happyn/core/utils/post_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -68,7 +69,7 @@ class SharedContentCard extends ConsumerWidget {
         final isPost = kind == 'post';
         return GestureDetector(
           onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(
+            AppPageRoute(
               builder: (_) => isPost
                   ? PostViewScreen(post: data)
                   : EventDetailScreen(event: data),

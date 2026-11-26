@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:happyn/core/legal/legal_content.dart';
 import 'package:happyn/core/providers/legal_provider.dart';
@@ -419,7 +420,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
           ],
           const SizedBox(height: 4),
           GestureDetector(
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(
+            onTap: () => Navigator.of(context).push(AppPageRoute(
               builder: (_) => LegalPageScreen(docId: d.slug),
             )),
             behavior: HitTestBehavior.opaque,

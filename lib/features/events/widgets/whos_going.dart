@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:happyn/core/providers/attendance_provider.dart';
@@ -148,7 +149,7 @@ class WhosGoing extends ConsumerWidget {
                         : null,
                     onTap: () {
                       Navigator.of(sheetCtx).pop();
-                      Navigator.of(context).push(MaterialPageRoute(
+                      Navigator.of(context).push(AppPageRoute(
                           builder: (_) =>
                               ProfileScreen(userId: p['id'] as String)));
                     },

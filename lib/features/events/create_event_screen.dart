@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:happyn/core/widgets/app_form.dart';
 import 'package:happyn/core/theme/app_text.dart';
 import 'package:happyn/core/theme/app_colors.dart';
@@ -544,7 +545,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
           // Directement vers les versements : c'est la seule chose qui
           // separe cet evenement de sa mise en vente.
           showAppSnack(context, l.eventSavedAsDraft);
-          Navigator.of(context).pushReplacement(MaterialPageRoute(
+          Navigator.of(context).pushReplacement(AppPageRoute(
               builder: (_) => const PayoutsScreen()));
         } else {
           Navigator.of(context).pop(true); // signal optionnel pour l'appelant

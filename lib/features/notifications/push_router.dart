@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:happyn/core/config/observability.dart';
 import 'package:happyn/core/push/push_service.dart';
@@ -31,7 +31,7 @@ Future<void> handlePushTap(RemoteMessage message) async {
   // Un message privé : droit à la conversation. Son titre est le nom de
   // l'expéditeur ; l'avatar se recharge dans l'écran.
   if (conversationId.isNotEmpty) {
-    nav.push(MaterialPageRoute(
+    nav.push(AppPageRoute(
       builder: (_) => DirectMessageThreadScreen(
         conversationId: conversationId,
         recipientName: title,
@@ -43,7 +43,7 @@ Future<void> handlePushTap(RemoteMessage message) async {
 
   // Versement retenu ou versé : l'écran « Mes revenus ».
   if (type == 'payout_held' || type == 'payout_paid') {
-    nav.push(MaterialPageRoute(
+    nav.push(AppPageRoute(
         builder: (_) => const OrganizerDashboardScreen()));
     return;
   }
@@ -51,7 +51,7 @@ Future<void> handlePushTap(RemoteMessage message) async {
   // Versement à vérifier : la file de l'administrateur.
   if (type == 'payout_review') {
     nav.push(
-        MaterialPageRoute(builder: (_) => const PayoutsAdminScreen()));
+        AppPageRoute(builder: (_) => const PayoutsAdminScreen()));
     return;
   }
 
@@ -66,7 +66,7 @@ Future<void> handlePushTap(RemoteMessage message) async {
           .maybeSingle();
       final navNow = navigatorKey.currentState;
       if (row != null && navNow != null) {
-        navNow.push(MaterialPageRoute(
+        navNow.push(AppPageRoute(
             builder: (_) =>
                 PostViewScreen(post: Map<String, dynamic>.from(row))));
       }
@@ -89,7 +89,7 @@ Future<void> handlePushTap(RemoteMessage message) async {
       final navNow = navigatorKey.currentState;
       if (row != null && navNow != null) {
         final event = Map<String, dynamic>.from(row);
-        navNow.push(MaterialPageRoute(
+        navNow.push(AppPageRoute(
           builder: (_) => type == 'rate_event'
               ? RateEventScreen(event: event)
               : EventDetailScreen(event: event),

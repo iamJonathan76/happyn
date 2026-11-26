@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -118,13 +119,13 @@ class _AuthChoiceScreenState extends State<AuthChoiceScreen> {
   }
 
   void _email() {
-    Navigator.of(context).push(MaterialPageRoute(
+    Navigator.of(context).push(AppPageRoute(
       builder: (_) => LoginScreen(initialSignUp: _signUp),
     ));
   }
 
   void _openLegal(String docId) {
-    Navigator.of(context).push(MaterialPageRoute(
+    Navigator.of(context).push(AppPageRoute(
       builder: (_) => LegalPageScreen(docId: docId),
     ));
   }
