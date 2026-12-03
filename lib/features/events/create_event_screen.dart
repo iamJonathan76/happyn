@@ -74,6 +74,15 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
   DateTime _endDate = DateTime.now().add(const Duration(days: 1, hours: 3));
   bool _isLoading = false;
 
+  /// Garde anti double-tap. `_isLoading` ne verrouille le bouton qu'APRÈS les
+  /// validations et, pour un palier payant, APRÈS un appel réseau
+  /// (`myPayoutsReady`) ; et `onTap` est figé au build, donc tant que l'écran
+  /// n'est pas redessiné deux taps rapprochés lançaient tous deux `_createEvent`
+  /// — d'où les événements créés en double et, par deux `Navigator.pop`
+  /// concurrents, l'écran noir. Ce drapeau, posé AVANT toute attente et vérifié
+  /// à l'appel, ferme la fenêtre. Hors UI exprès : il ne dépend d'aucun rebuild.
+  bool _submitting = false;
+
   /// Event privé : non listé dans la découverte, accessible seulement via code.
   bool _isPrivate = false;
   /// Code existant (mode édition) pour ne pas en regénérer un inutilement.
@@ -271,6 +280,21 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
   }
 
   Future<void> _createEvent() async {
+    // Verrou synchrone, posé avant la moindre `await` : un second tap pendant
+    // que le premier travaille (validation, appel réseau, insert, navigation)
+    // repart aussitôt. Le `finally` le relâche sur CHAQUE chemin, y compris les
+    // retours anticipés de validation — sinon le bouton resterait mort après un
+    // simple champ manquant.
+    if (_submitting) return;
+    _submitting = true;
+    try {
+      await _createEventInner();
+    } finally {
+      _submitting = false;
+    }
+  }
+
+  Future<void> _createEventInner() async {
     // Le conteneur, pas `ref` : `ref` ne sert plus une fois l'ecran ferme, et
     // l'ecran peut l'etre pendant l'envoi de l'image. L'evenement etait alors
     // cree en base sans que l'accueil le sache — « parfois », selon le temps
