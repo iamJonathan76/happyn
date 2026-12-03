@@ -2519,11 +2519,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get payoutsNeededCreateBody =>
-      'Les billets payants sont mis en vente dès que ton compte de versement est actif. Ton événement sera enregistré en brouillon ; publie-le dès que c\'est prêt.';
+      'Les billets payants sont mis en vente dès que ton compte de versement est actif. Ton événement sera enregistré en brouillon ; publie-le dès que c\'est prêt. Pour y revenir plus tard : Paramètres › Versements.';
 
   @override
   String get payoutsNeededPublishBody =>
-      'Cet événement a des billets payants. Configure d\'abord tes versements.';
+      'Cet événement a des billets payants. Configure d\'abord tes versements, dans Paramètres › Versements.';
 
   @override
   String get payoutsSaveDraftAndSetUp =>

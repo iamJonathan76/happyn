@@ -2491,11 +2491,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get payoutsNeededCreateBody =>
-      'Paid tickets go on sale once your payout account is active. Your event will be saved as a draft; publish it as soon as you\'re set up.';
+      'Paid tickets go on sale once your payout account is active. Your event will be saved as a draft; publish it as soon as you\'re set up. To come back to it later: Settings › Payouts.';
 
   @override
   String get payoutsNeededPublishBody =>
-      'This event has paid tickets. Set up your payouts first.';
+      'This event has paid tickets. Set up your payouts first, in Settings › Payouts.';
 
   @override
   String get payoutsSaveDraftAndSetUp => 'Save as draft and set up';
