@@ -45,44 +45,6 @@ class NearbyState {
   bool get canShowDistance => mode == LocationMode.gps && hasPoint;
 }
 
-/// Ville proposée en repli.
-class City {
-  final String slug;
-  final String name;
-  final String province;
-  final double latitude;
-  final double longitude;
-  final double radiusKm;
-
-  const City({
-    required this.slug,
-    required this.name,
-    required this.province,
-    required this.latitude,
-    required this.longitude,
-    required this.radiusKm,
-  });
-
-  String get label => '$name, $province';
-}
-
-final citiesProvider = FutureProvider<List<City>>((ref) async {
-  final data = await Supabase.instance.client
-      .from('cities')
-      .select()
-      .order('sort_order');
-  return List<Map<String, dynamic>>.from(data)
-      .map((c) => City(
-            slug: c['slug'] as String,
-            name: c['name'] as String,
-            province: c['province'] as String,
-            latitude: (c['latitude'] as num).toDouble(),
-            longitude: (c['longitude'] as num).toDouble(),
-            radiusKm: (c['radius_km'] as num).toDouble(),
-          ))
-      .toList();
-});
-
 /// Choix de localisation de l'utilisateur, conservé sur l'appareil.
 ///
 /// Volontairement **local et non synchronisé** : c'est une préférence
@@ -179,21 +141,31 @@ class NearbyNotifier extends StateNotifier<NearbyState> {
     }
   }
 
-  Future<void> useCity(City city) async {
+  /// Centre la découverte sur une ville tapée à la main (recherche libre).
+  ///
+  /// On connaît une zone, pas une position, donc aucune distance n'est
+  /// affichée. Le rayon par défaut (25 km) couvre une agglomération sans
+  /// ramener des événements à deux heures de route.
+  Future<void> useSearchedCity({
+    required String name,
+    required double latitude,
+    required double longitude,
+    double radiusKm = 25,
+  }) async {
     state = NearbyState(
       mode: LocationMode.city,
-      latitude: city.latitude,
-      longitude: city.longitude,
-      citySlug: city.slug,
-      cityName: city.name,
-      radiusKm: city.radiusKm,
+      latitude: latitude,
+      longitude: longitude,
+      // Pas de slug : cette ville ne vient pas de la table `cities`.
+      cityName: name,
+      radiusKm: radiusKm,
     );
     await _store.write(key: _kMode, value: 'city');
-    await _store.write(key: _kCity, value: city.slug);
-    await _store.write(key: _kCityName, value: city.name);
-    await _store.write(key: _kLat, value: '${city.latitude}');
-    await _store.write(key: _kLng, value: '${city.longitude}');
-    await _store.write(key: _kRadius, value: '${city.radiusKm}');
+    await _store.delete(key: _kCity);
+    await _store.write(key: _kCityName, value: name);
+    await _store.write(key: _kLat, value: '$latitude');
+    await _store.write(key: _kLng, value: '$longitude');
+    await _store.write(key: _kRadius, value: '$radiusKm');
   }
 
   /// Revient à l'état initial — l'utilisateur doit pouvoir défaire son choix.

@@ -41,6 +41,30 @@ class AddressSuggestion {
   String get full => [title, subtitle].where((p) => p.isNotEmpty).join(', ');
 }
 
+/// Une ville proposée par la recherche libre : juste de quoi l'afficher et
+/// centrer la découverte dessus.
+class CityResult {
+  final String name;
+  final String province;
+  final String country;
+  final double latitude;
+  final double longitude;
+
+  const CityResult({
+    required this.name,
+    required this.province,
+    required this.country,
+    required this.latitude,
+    required this.longitude,
+  });
+
+  /// « Toronto, ON » quand la province est connue, sinon « Toronto » ou
+  /// « Toronto, Canada » : on ne montre jamais une virgule orpheline.
+  String get label => province.isNotEmpty
+      ? '$name, $province'
+      : (country.isNotEmpty ? '$name, $country' : name);
+}
+
 /// Recherche d'adresse via Photon (OpenStreetMap).
 ///
 /// Gratuit, sans clé et sans compte de facturation — contrairement à Google
@@ -114,6 +138,94 @@ class AddressSearch {
       debugPrint('AddressSearch: $e');
       return const [];
     }
+  }
+
+  /// Recherche de VILLE (et non d'adresse civique), pour centrer « Près de
+  /// toi » quand la localisation est refusée.
+  ///
+  /// Deux différences avec [search] : on filtre sur la couche « city » de
+  /// Photon pour ne remonter que des villes, et on **n'utilise pas le biais
+  /// Ottawa** — l'app n'est plus régionale, Toronto doit pouvoir gagner. Un
+  /// léger biais vers le centre géographique du Canada départage seulement les
+  /// homonymes (Toronto ON plutôt que Toronto OH).
+  static Future<List<CityResult>> searchCities(String query,
+      {String lang = 'en'}) async {
+    final q = query.trim();
+    if (q.length < 2) return const [];
+
+    final cached = _cityCache[q.toLowerCase()];
+    if (cached != null) return cached;
+
+    final seq = ++_sequence;
+    final uri = Uri.https(_host, '/api', {
+      'q': q,
+      'limit': '6',
+      'lang': lang == 'fr' ? 'fr' : 'en',
+      'layer': 'city',
+      // Centre géographique approximatif du Canada : départage les homonymes
+      // sans épingler une région précise.
+      'lat': '56.13',
+      'lon': '-106.35',
+    });
+
+    try {
+      final res = await http
+          .get(uri,
+              headers: {'User-Agent': 'HAPPYN/1.0 (contact@happynevents.com)'})
+          .timeout(const Duration(seconds: 8));
+      if (seq != _sequence) return const [];
+      if (res.statusCode != 200) {
+        debugPrint('searchCities: HTTP ${res.statusCode}');
+        return const [];
+      }
+      final body = json.decode(res.body) as Map<String, dynamic>;
+      final features = (body['features'] as List?) ?? const [];
+      final seen = <String>{};
+      final results = <CityResult>[];
+      for (final f in features) {
+        final c = _parseCity(f as Map<String, dynamic>);
+        if (c == null) continue;
+        // Deux « Montréal » à la même seconde n'aident personne.
+        if (!seen.add(c.label.toLowerCase())) continue;
+        results.add(c);
+      }
+      if (_cityCache.length >= 30) _cityCache.remove(_cityCache.keys.first);
+      _cityCache[q.toLowerCase()] = results;
+      return results;
+    } on TimeoutException {
+      debugPrint('searchCities: delai depasse');
+      return const [];
+    } catch (e) {
+      debugPrint('searchCities: $e');
+      return const [];
+    }
+  }
+
+  static final Map<String, List<CityResult>> _cityCache = {};
+
+  static CityResult? _parseCity(Map<String, dynamic> feature) {
+    final props = (feature['properties'] as Map?)?.cast<String, dynamic>();
+    final geom = (feature['geometry'] as Map?)?.cast<String, dynamic>();
+    final coords = (geom?['coordinates'] as List?);
+    if (props == null || coords == null || coords.length < 2) return null;
+
+    // GeoJSON : [longitude, latitude].
+    final lon = (coords[0] as num).toDouble();
+    final lat = (coords[1] as num).toDouble();
+
+    final name = (props['name'] as String?) ??
+        (props['city'] as String?) ??
+        (props['town'] as String?) ??
+        '';
+    if (name.isEmpty) return null;
+
+    return CityResult(
+      name: name,
+      province: (props['state'] as String?) ?? '',
+      country: (props['country'] as String?) ?? '',
+      latitude: lat,
+      longitude: lon,
+    );
   }
 
   static AddressSuggestion? _parse(Map<String, dynamic> feature) {

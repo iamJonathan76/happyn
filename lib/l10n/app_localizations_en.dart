@@ -709,6 +709,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseYourCity => 'Choose your city';
 
   @override
+  String get citySearchHint => 'Search for a city';
+
+  @override
+  String get citySearchEmpty => 'Type a city name to see events around it.';
+
+  @override
+  String get citySearchNoResults => 'No city found.';
+
+  @override
   String eventsAround(String city) {
     return 'Events around $city';
   }
@@ -1542,7 +1551,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save. You can do it later in settings.';
 
   @override
-  String get cityHintShort => 'e.g. Ottawa, ON';
+  String get cityHintShort => 'e.g. Toronto, ON';
 
   @override
   String get bioHint => 'A few words about you...';
@@ -1607,25 +1616,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navCreate => 'Create';
 
   @override
-  String get onbTitle1 => 'Discover Events\nNear You';
+  String get onbTitle1 => 'Find your next moment.';
 
   @override
   String get onbSub1 =>
-      'From underground clubs to rooftop festivals — find what moves you, powered by real-time local intelligence.';
+      'Sport, live music or a coffee meetup. Discover events that feel like you.';
 
   @override
-  String get onbTitle2 => 'Connect With\nYour People';
+  String get onbTitle2 => 'Make plans together.';
 
   @override
   String get onbSub2 =>
-      'Follow friends, join communities, and always know who is going where before you commit.';
+      'Share an event, message your friends and send them a ticket.';
 
   @override
-  String get onbTitle3 => 'Be the Moment';
+  String get onbTitle3 => 'Your ticket.\nReady to go.';
 
   @override
-  String get onbSub3 =>
-      'Secure tickets in seconds. QR check-in. No stress, no FOMO. Just pure experience.';
+  String get onbSub3 => 'Open the app. Scan at entry. Enjoy the moment.';
 
   @override
   String get onbContinue => 'Continue';
@@ -1652,7 +1660,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authLoginTitle => 'Welcome back';
 
   @override
-  String get authSignUpSub => 'Every event in Ottawa–Gatineau, in one place.';
+  String get authSignUpSub => 'Every event near you, in one place.';
 
   @override
   String get authLoginSub => 'Log in to get back to your events.';
@@ -2815,4 +2823,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get feedbackAnonymous =>
       'Feedback is anonymous: you see what was said, never who said it.';
+
+  @override
+  String get introBasketball => 'Basketball';
+
+  @override
+  String get introMusic => 'Live Soul Music';
+
+  @override
+  String get introMeetup => 'Meet & Connect';
+
+  @override
+  String get introTicketDemo => 'Sample ticket';
+
+  @override
+  String get introTicketDate => 'Friday · 7:00 PM';
+
+  @override
+  String get introTicketVenue => 'Community court';
+
+  @override
+  String get introMessage => 'Who’s coming with me?';
+
+  @override
+  String get introReply => 'Count me in!';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authHidePassword => 'Hide password';
 }

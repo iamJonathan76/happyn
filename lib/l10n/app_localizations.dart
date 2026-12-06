@@ -1304,6 +1304,24 @@ abstract class AppLocalizations {
   /// **'Choose your city'**
   String get chooseYourCity;
 
+  /// No description provided for @citySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a city'**
+  String get citySearchHint;
+
+  /// No description provided for @citySearchEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a city name to see events around it.'**
+  String get citySearchEmpty;
+
+  /// No description provided for @citySearchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No city found.'**
+  String get citySearchNoResults;
+
   /// No description provided for @eventsAround.
   ///
   /// In en, this message translates to:
@@ -2807,7 +2825,7 @@ abstract class AppLocalizations {
   /// No description provided for @cityHintShort.
   ///
   /// In en, this message translates to:
-  /// **'e.g. Ottawa, ON'**
+  /// **'e.g. Toronto, ON'**
   String get cityHintShort;
 
   /// No description provided for @bioHint.
@@ -2933,37 +2951,37 @@ abstract class AppLocalizations {
   /// No description provided for @onbTitle1.
   ///
   /// In en, this message translates to:
-  /// **'Discover Events\nNear You'**
+  /// **'Find your next moment.'**
   String get onbTitle1;
 
   /// No description provided for @onbSub1.
   ///
   /// In en, this message translates to:
-  /// **'From underground clubs to rooftop festivals — find what moves you, powered by real-time local intelligence.'**
+  /// **'Sport, live music or a coffee meetup. Discover events that feel like you.'**
   String get onbSub1;
 
   /// No description provided for @onbTitle2.
   ///
   /// In en, this message translates to:
-  /// **'Connect With\nYour People'**
+  /// **'Make plans together.'**
   String get onbTitle2;
 
   /// No description provided for @onbSub2.
   ///
   /// In en, this message translates to:
-  /// **'Follow friends, join communities, and always know who is going where before you commit.'**
+  /// **'Share an event, message your friends and send them a ticket.'**
   String get onbSub2;
 
   /// No description provided for @onbTitle3.
   ///
   /// In en, this message translates to:
-  /// **'Be the Moment'**
+  /// **'Your ticket.\nReady to go.'**
   String get onbTitle3;
 
   /// No description provided for @onbSub3.
   ///
   /// In en, this message translates to:
-  /// **'Secure tickets in seconds. QR check-in. No stress, no FOMO. Just pure experience.'**
+  /// **'Open the app. Scan at entry. Enjoy the moment.'**
   String get onbSub3;
 
   /// No description provided for @onbContinue.
@@ -3017,7 +3035,7 @@ abstract class AppLocalizations {
   /// No description provided for @authSignUpSub.
   ///
   /// In en, this message translates to:
-  /// **'Every event in Ottawa–Gatineau, in one place.'**
+  /// **'Every event near you, in one place.'**
   String get authSignUpSub;
 
   /// No description provided for @authLoginSub.
@@ -5017,6 +5035,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Feedback is anonymous: you see what was said, never who said it.'**
   String get feedbackAnonymous;
+
+  /// No description provided for @introBasketball.
+  ///
+  /// In en, this message translates to:
+  /// **'Basketball'**
+  String get introBasketball;
+
+  /// No description provided for @introMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Soul Music'**
+  String get introMusic;
+
+  /// No description provided for @introMeetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet & Connect'**
+  String get introMeetup;
+
+  /// No description provided for @introTicketDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample ticket'**
+  String get introTicketDemo;
+
+  /// No description provided for @introTicketDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday · 7:00 PM'**
+  String get introTicketDate;
+
+  /// No description provided for @introTicketVenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Community court'**
+  String get introTicketVenue;
+
+  /// No description provided for @introMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Who’s coming with me?'**
+  String get introMessage;
+
+  /// No description provided for @introReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Count me in!'**
+  String get introReply;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
 }
 
 class _AppLocalizationsDelegate

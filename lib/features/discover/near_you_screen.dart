@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:happyn/core/location/address_search.dart';
 import 'package:happyn/core/providers/nearby_provider.dart';
 import 'package:happyn/core/theme/app_colors.dart';
 import 'package:happyn/core/theme/app_text.dart';
@@ -41,35 +44,22 @@ class _NearYouScreenState extends ConsumerState<NearYouScreen> {
   }
 
   Future<void> _openCityPicker(AppLocalizations l) async {
-    final cities = await ref.read(citiesProvider.future);
-    if (!mounted) return;
     await showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: AppColors.sheet,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (sheetCtx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: 18),
-            Text(l.chooseYourCity, style: AppText.h3),
-            const SizedBox(height: 10),
-            for (final city in cities)
-              ListTile(
-                leading: Icon(Icons.location_city_outlined,
-                    size: 20, color: AppColors.textMed),
-                title: Text(city.label,
-                    style: AppText.bodySm.copyWith(color: Colors.white)),
-                onTap: () {
-                  ref.read(nearbyProvider.notifier).useCity(city);
-                  Navigator.of(sheetCtx).pop();
-                },
-              ),
-            const SizedBox(height: 14),
-          ],
-        ),
+      builder: (sheetCtx) => _CitySearchSheet(
+        onSelected: (city) {
+          ref.read(nearbyProvider.notifier).useSearchedCity(
+                name: city.name,
+                latitude: city.latitude,
+                longitude: city.longitude,
+              );
+          Navigator.of(sheetCtx).pop();
+        },
       ),
     );
   }
@@ -253,4 +243,149 @@ class _NearYouScreenState extends ConsumerState<NearYouScreen> {
       ),
     );
   }
+}
+
+/// Feuille de recherche libre de ville.
+///
+/// Remplace l'ancienne liste figée Ottawa/Gatineau : on tape n'importe quelle
+/// ville et la découverte se centre dessus. Le géocodage passe par Photon
+/// (voir [AddressSearch.searchCities]), sans clé ni compte.
+class _CitySearchSheet extends StatefulWidget {
+  const _CitySearchSheet({required this.onSelected});
+
+  final void Function(CityResult city) onSelected;
+
+  @override
+  State<_CitySearchSheet> createState() => _CitySearchSheetState();
+}
+
+class _CitySearchSheetState extends State<_CitySearchSheet> {
+  final _controller = TextEditingController();
+  Timer? _debounce;
+  int _seq = 0;
+  List<CityResult> _results = const [];
+  bool _searching = false;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _onChanged(String raw) {
+    _debounce?.cancel();
+    final q = raw.trim();
+    if (q.length < 2) {
+      setState(() {
+        _results = const [];
+        _searching = false;
+      });
+      return;
+    }
+    setState(() => _searching = true);
+    // 300 ms : on attend que la personne s'arrête de taper avant d'interroger
+    // l'instance publique de Photon, qui demande un usage raisonnable.
+    _debounce = Timer(const Duration(milliseconds: 300), () => _run(q));
+  }
+
+  Future<void> _run(String q) async {
+    final seq = ++_seq;
+    final lang = Localizations.localeOf(context).languageCode;
+    final found = await AddressSearch.searchCities(q, lang: lang);
+    if (!mounted || seq != _seq) return; // une frappe plus récente a gagné
+    setState(() {
+      _results = found;
+      _searching = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final q = _controller.text.trim();
+
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(
+          left: 20,
+          right: 20,
+          top: 18,
+          bottom: MediaQuery.of(context).viewInsets.bottom + 18,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Text(l.chooseYourCity, style: AppText.h3),
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _controller,
+              autofocus: true,
+              onChanged: _onChanged,
+              textInputAction: TextInputAction.search,
+              style: const TextStyle(color: Colors.white, fontSize: 15),
+              decoration: appInputDecoration(
+                l.citySearchHint,
+                icon: Icons.search,
+              ),
+            ),
+            const SizedBox(height: 14),
+            // Hauteur bornée : la feuille ne doit pas pousser sous le clavier.
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 280),
+              child: _body(l, q),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _body(AppLocalizations l, String q) {
+    if (_searching) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 28),
+        child: Center(
+          child: SizedBox(
+            width: 22,
+            height: 22,
+            child: CircularProgressIndicator(
+                strokeWidth: 2, color: AppColors.lavenderLight),
+          ),
+        ),
+      );
+    }
+    if (q.length < 2) {
+      return _hint(l.citySearchEmpty);
+    }
+    if (_results.isEmpty) {
+      return _hint(l.citySearchNoResults);
+    }
+    return ListView.builder(
+      shrinkWrap: true,
+      itemCount: _results.length,
+      itemBuilder: (_, i) {
+        final c = _results[i];
+        return ListTile(
+          leading: Icon(Icons.location_city_outlined,
+              size: 20, color: AppColors.textMed),
+          title: Text(c.label,
+              style: AppText.bodySm.copyWith(color: Colors.white)),
+          onTap: () => widget.onSelected(c),
+        );
+      },
+    );
+  }
+
+  Widget _hint(String text) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 8),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: AppText.body.copyWith(color: AppColors.textMed, height: 1.4),
+        ),
+      );
 }

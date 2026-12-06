@@ -712,6 +712,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chooseYourCity => 'Choisis ta ville';
 
   @override
+  String get citySearchHint => 'Cherche une ville';
+
+  @override
+  String get citySearchEmpty =>
+      'Tape le nom d\'une ville pour voir les événements autour.';
+
+  @override
+  String get citySearchNoResults => 'Aucune ville trouvée.';
+
+  @override
   String eventsAround(String city) {
     return 'Événements autour de $city';
   }
@@ -1559,7 +1569,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible d\'enregistrer. Tu pourras le faire plus tard dans les réglages.';
 
   @override
-  String get cityHintShort => 'ex. Ottawa, ON';
+  String get cityHintShort => 'ex. Montréal, QC';
 
   @override
   String get bioHint => 'Quelques mots sur toi...';
@@ -1625,25 +1635,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navCreate => 'Créer';
 
   @override
-  String get onbTitle1 => 'Découvre des événements\nprès de toi';
+  String get onbTitle1 => 'Trouve ton prochain moment.';
 
   @override
   String get onbSub1 =>
-      'Des clubs underground aux festivals sur les toits — trouve ce qui te fait vibrer, grâce à l\'intelligence locale en temps réel.';
+      'Sport, musique live ou rencontres autour d’un café. Découvre des événements qui te ressemblent.';
 
   @override
-  String get onbTitle2 => 'Connecte-toi\nà tes proches';
+  String get onbTitle2 => 'Faites des plans ensemble.';
 
   @override
   String get onbSub2 =>
-      'Suis tes amis, rejoins des communautés, et sache toujours qui va où avant de t\'engager.';
+      'Partage un événement, discute avec tes amis et envoie-leur un billet.';
 
   @override
-  String get onbTitle3 => 'Vis l\'instant';
+  String get onbTitle3 => 'Ton billet.\nPrêt à partir.';
 
   @override
   String get onbSub3 =>
-      'Des billets sécurisés en quelques secondes. Check-in par QR. Zéro stress, zéro FOMO. Juste l\'expérience.';
+      'Ouvre l’app. Fais scanner ton billet. Profite du moment.';
 
   @override
   String get onbContinue => 'Continuer';
@@ -1671,7 +1681,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authSignUpSub =>
-      'Toutes les sorties d\'Ottawa–Gatineau, au même endroit.';
+      'Toutes les sorties près de toi, au même endroit.';
 
   @override
   String get authLoginSub => 'Connecte-toi pour retrouver tes sorties.';
@@ -2845,4 +2855,34 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get feedbackAnonymous =>
       'Les retours sont anonymes : tu vois ce qui a été dit, jamais qui l\'a dit.';
+
+  @override
+  String get introBasketball => 'Basketball';
+
+  @override
+  String get introMusic => 'Musique live';
+
+  @override
+  String get introMeetup => 'Rencontres & café';
+
+  @override
+  String get introTicketDemo => 'Exemple de billet';
+
+  @override
+  String get introTicketDate => 'Vendredi · 19 h';
+
+  @override
+  String get introTicketVenue => 'Terrain communautaire';
+
+  @override
+  String get introMessage => 'Qui vient avec moi ?';
+
+  @override
+  String get introReply => 'Je suis partant !';
+
+  @override
+  String get authShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get authHidePassword => 'Masquer le mot de passe';
 }
