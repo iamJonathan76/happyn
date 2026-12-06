@@ -1,4 +1,5 @@
 import 'package:flutter/gestures.dart';
+import 'auth_design.dart';
 import 'package:happyn/core/navigation/app_page_route.dart';
 import 'package:flutter/material.dart';
 import 'package:happyn/features/settings/legal_page_screen.dart';
@@ -39,10 +40,8 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  String _formatDob(DateTime d) {
-    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    return '${months[d.month - 1]} ${d.day}, ${d.year}';
-  }
+  String _formatDob(DateTime d) =>
+      MaterialLocalizations.of(context).formatMediumDate(d);
 
   Future<void> _pickDob() async {
     final now = DateTime.now();
@@ -107,8 +106,10 @@ class _LoginScreenState extends State<LoginScreen> {
           password: password,
           data: {
             'full_name': _nameController.text.trim(),
-            'date_of_birth':
-                _dob!.toIso8601String().split('T').first, // YYYY-MM-DD
+            'date_of_birth': _dob!
+                .toIso8601String()
+                .split('T')
+                .first, // YYYY-MM-DD
           },
         );
 
@@ -119,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
           return;
         }
 
-       /* final user = response.user;
+        /* final user = response.user;
 
         if (user != null) {
           await Supabase.instance.client.from('profiles').insert({
@@ -131,9 +132,9 @@ class _LoginScreenState extends State<LoginScreen> {
         } */
 
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(l.accountCreatedCheckEmail)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(l.accountCreatedCheckEmail)));
         }
       }
     } on AuthException catch (e) {
@@ -205,210 +206,207 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    Widget field(String label, Widget input) => Padding(
+      padding: const EdgeInsets.only(bottom: 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [AppLabel(label), input],
+      ),
+    );
+    InputDecoration decoration(String hint) => appInputDecoration(
+      hint,
+      radius: 12,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+    );
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment(0, -1.0),
-            radius: 1.2,
-            colors: [Color(0xFF2D1B69), AppColors.background],
-            stops: [0.0, 0.55],
-          ),
-        ),
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Column(
-              children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: IconButton(
-                    padding: EdgeInsets.zero,
-                    alignment: Alignment.centerLeft,
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+          child: Center(
+            child: SizedBox(
+              width: 412,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  IconButton(
                     onPressed: () => Navigator.of(context).maybePop(),
-                    icon: const Icon(Icons.arrow_back_ios_new,
-                        color: Colors.white, size: 20),
+                    icon: const Icon(Icons.arrow_back_ios_new, size: 20),
                   ),
-                ),
-
-                const SizedBox(height: 24),
-
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    _isLogin ? l.authLoginTitle : l.authSignUpTitle,
-                    style: AppText.display
-                        .copyWith(fontSize: 28, color: Colors.white),
-                  ),
-                ),
-
-                // Bascule connexion / inscription : un lien sous le titre
-                // plutôt que des onglets, comme sur l'écran précédent.
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton(
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: const Size(0, 40),
+                  const SizedBox(height: 14),
+                  const Center(child: HappynWordmark()),
+                  const SizedBox(height: 28),
+                  Center(
+                    child: Text(
+                      _isLogin ? l.authLoginTitle : l.authSignUpTitle,
+                      textAlign: TextAlign.center,
+                      style: AppText.display.copyWith(
+                        fontSize: 28,
+                        color: AppColors.textHigh,
+                      ),
                     ),
-                    onPressed: () => setState(() => _isLogin = !_isLogin),
-                    child: Text.rich(
-                      TextSpan(
-                        style: AppText.bodySm.copyWith(color: AppColors.textMed),
-                        children: [
-                          TextSpan(
-                              text: _isLogin
-                                  ? l.authNoAccount
-                                  : l.authHaveAccount),
-                          const TextSpan(text: ' '),
-                          TextSpan(
-                            text: _isLogin ? l.createAccount : l.logIn,
-                            style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 28),
+                  if (!_isLogin) ...[
+                    field(
+                      l.fullName,
+                      TextField(
+                        controller: _nameController,
+                        textCapitalization: TextCapitalization.words,
+                        autofillHints: const [AutofillHints.name],
+                        textInputAction: TextInputAction.next,
+                        decoration: decoration(l.fullName),
+                      ),
+                    ),
+                    field(
+                      l.dateOfBirth,
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(52),
+                          backgroundColor: AppColors.textHigh.withValues(
+                            alpha: .055,
                           ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 20),
-
-                // Name field (sign up only)
-                if (!_isLogin) ...[
-                  TextField(
-                    controller: _nameController,
-                    style: const TextStyle(color: Colors.white, fontSize: 14),
-                    decoration: appInputDecoration(l.fullName, icon: Icons.person_outline, radius: 16, contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16)),
-                  ),
-                  const SizedBox(height: 10),
-                  // Date of birth (sign up only)
-                  GestureDetector(
-                    onTap: _pickDob,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14, vertical: 15),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.05),
-                        borderRadius: BorderRadius.circular(14),
-                        border:
-                            Border.all(color: Colors.white.withValues(alpha: 0.08)),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.cake_outlined,
-                              color: AppColors.textLow, size: 18),
-                          const SizedBox(width: 12),
-                          Text(
-                            _dob == null ? l.dateOfBirth : _formatDob(_dob!),
-                            style: TextStyle(
-                              color: _dob == null
-                                  ? AppColors.textLow
-                                  : Colors.white,
-                              fontSize: 14,
+                          foregroundColor: AppColors.textHigh,
+                          side: BorderSide(
+                            color: AppColors.textHigh.withValues(alpha: .15),
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        onPressed: _pickDob,
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                _dob == null
+                                    ? l.dateOfBirth
+                                    : _formatDob(_dob!),
+                                style: AppText.bodySm.copyWith(
+                                  color: _dob == null
+                                      ? AppColors.textMed
+                                      : AppColors.textHigh,
+                                ),
+                              ),
                             ),
-                          ),
-                        ],
+                            const Icon(Icons.calendar_today_outlined, size: 18),
+                          ],
+                        ),
                       ),
                     ),
+                  ],
+                  field(
+                    l.emailAddress,
+                    TextField(
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      autocorrect: false,
+                      autofillHints: const [AutofillHints.email],
+                      textInputAction: TextInputAction.next,
+                      decoration: decoration(l.emailAddress),
+                    ),
                   ),
-                  const SizedBox(height: 10),
-                ],
-
-                // Email
-                TextField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
-                  decoration: appInputDecoration(l.emailAddress, icon: Icons.mail_outline, radius: 16, contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16)),
-                ),
-
-                const SizedBox(height: 10),
-
-                // Password
-                TextField(
-                  controller: _passwordController,
-                  obscureText: _obscurePassword,
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
-                  decoration: appInputDecoration(l.password, icon: Icons.lock_outline, radius: 16, contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16))
-                      .copyWith(
+                  field(
+                    l.password,
+                    TextField(
+                      controller: _passwordController,
+                      obscureText: _obscurePassword,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      autofillHints: [
+                        _isLogin
+                            ? AutofillHints.password
+                            : AutofillHints.newPassword,
+                      ],
+                      onSubmitted: (_) {
+                        if (!_isLoading) _authenticate();
+                      },
+                      decoration: decoration(l.password).copyWith(
                         suffixIcon: IconButton(
+                          tooltip: _obscurePassword
+                              ? l.authShowPassword
+                              : l.authHidePassword,
+                          onPressed: () => setState(
+                            () => _obscurePassword = !_obscurePassword,
+                          ),
                           icon: Icon(
                             _obscurePassword
                                 ? Icons.visibility_off_outlined
                                 : Icons.visibility_outlined,
-                            color: AppColors.textLow,
-                            size: 18,
-                          ),
-                          onPressed: () => setState(
-                            () => _obscurePassword = !_obscurePassword,
+                            color: AppColors.textMed,
+                            size: 20,
                           ),
                         ),
                       ),
-                ),
-
-                // Forgot password
-                if (_isLogin) ...[
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerRight,
+                    ),
+                  ),
+                  if (_isLogin)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: () => _sendPasswordReset(l),
+                        child: Text(l.forgotPassword),
+                      ),
+                    ),
+                  const SizedBox(height: 10),
+                  AuthPrimaryButton(
+                    label: _isLogin ? l.logIn : l.createAccount,
+                    busy: _isLoading,
+                    onPressed: _authenticate,
+                  ),
+                  const SizedBox(height: 16),
+                  Center(
                     child: TextButton(
-                      onPressed: () => _sendPasswordReset(l),
-                      child: Text(
-                        l.forgotPassword,
-                        style: AppText.bodySm.copyWith(fontWeight: FontWeight.w600, color: AppColors.lavender),
-                      ),
-                    ),
-                  ),
-                ] else
-                  const SizedBox(height: 16),
-
-                // CTA Button
-                GestureDetector(
-                  onTap: _isLoading ? null : _authenticate,
-                  child: Container(
-                    width: double.infinity,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      gradient: AppColors.brandGradient,
-                      borderRadius: BorderRadius.circular(28),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.pink.withValues(alpha: 0.35),
-                          blurRadius: 20,
-                          offset: const Offset(0, 6),
+                      onPressed: _isLoading
+                          ? null
+                          : () => setState(() => _isLogin = !_isLogin),
+                      child: Text.rich(
+                        TextSpan(
+                          style: AppText.bodySm.copyWith(
+                            color: AppColors.textMed,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: _isLogin
+                                  ? l.authNoAccount
+                                  : l.authHaveAccount,
+                            ),
+                            const TextSpan(text: ' '),
+                            TextSpan(
+                              text: _isLogin ? l.createAccount : l.logIn,
+                              style: const TextStyle(
+                                color: AppColors.lavenderLight,
+                                decoration: TextDecoration.underline,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    child: Center(
-                      child: Text(
-                        _isLogin ? l.logIn : l.createAccount,
-                        style: AppText.h3.copyWith(color: Colors.white),
+                        textAlign: TextAlign.center,
                       ),
                     ),
                   ),
-                ),
-
-                // Terms (sign up only)
-                if (!_isLogin) ...[
-                  const SizedBox(height: 16),
-                  RichText(
-                    textAlign: TextAlign.center,
-                    text: TextSpan(
-                      style: AppText.small.copyWith(color: AppColors.textFaint),
-                      children: [
-                        TextSpan(text: l.bySigningUpAgree),
-                        _legalLink(l.termsWord, 'terms'),
-                        TextSpan(text: l.andConnector),
-                        _legalLink(l.privacyWord, 'privacy'),
-                      ],
+                  if (!_isLogin) ...[
+                    const SizedBox(height: 16),
+                    Center(
+                      child: Text.rich(
+                        TextSpan(
+                          style: AppText.small.copyWith(
+                            color: AppColors.textMed,
+                          ),
+                          children: [
+                            TextSpan(text: l.bySigningUpAgree),
+                            _legalLink(l.termsWord, 'terms'),
+                            TextSpan(text: l.andConnector),
+                            _legalLink(l.privacyWord, 'privacy'),
+                          ],
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
-                  ),
+                  ],
                 ],
-
-                const SizedBox(height: 32),
-              ],
+              ),
             ),
           ),
         ),
@@ -418,11 +416,11 @@ class _LoginScreenState extends State<LoginScreen> {
 
   /// On accepte ces documents en s'inscrivant : il faut pouvoir les lire.
   TextSpan _legalLink(String text, String docId) => TextSpan(
-        text: text,
-        style: const TextStyle(color: AppColors.lavender),
-        recognizer: TapGestureRecognizer()
-          ..onTap = () => Navigator.of(context).push(AppPageRoute(
-                builder: (_) => LegalPageScreen(docId: docId),
-              )),
-      );
+    text: text,
+    style: const TextStyle(color: AppColors.lavender),
+    recognizer: TapGestureRecognizer()
+      ..onTap = () => Navigator.of(
+        context,
+      ).push(AppPageRoute(builder: (_) => LegalPageScreen(docId: docId))),
+  );
 }
