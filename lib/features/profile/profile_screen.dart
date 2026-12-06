@@ -83,8 +83,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   String? get _avatarUrl {
     if (_isMe) {
+      // Même source que la barre du bas : la table `profiles`, qui porte la
+      // photo à jour. Les métadonnées d'auth ne sont écrites qu'à l'inscription
+      // et restent vides quand la photo est ajoutée ensuite — d'où le profil
+      // sans photo alors que la barre en affichait bien une.
+      final row = ref.watch(userProfileProvider).asData?.value;
+      final fromProfile = row?['avatar_url'] as String?;
+      if (fromProfile != null && fromProfile.isNotEmpty) return fromProfile;
       final meta = _supabase.auth.currentUser?.userMetadata?['avatar_url'];
       if (meta is String && meta.isNotEmpty) return meta;
+      return null;
     }
     return _pub?['avatar_url'] as String?;
   }
