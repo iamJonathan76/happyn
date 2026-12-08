@@ -254,7 +254,7 @@ Deno.serve(async (req: Request) => {
     if (status === "NOT_FOUND" || status === "UNREGISTERED" || res.status === 404) {
       stale.push(token);
     } else {
-      console.error("fcm:", res.status, status);
+      console.error("fcm:", res.status, status, payload?.error?.message ?? "");
     }
   }
 
