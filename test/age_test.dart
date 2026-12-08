@@ -43,7 +43,7 @@ void main() {
       // Si l'un de ces deux chiffres change, c'est une décision juridique,
       // pas un ajustement d'interface : le test doit forcer à s'en rendre
       // compte.
-      expect(kMinAccountAge, 14);
+      expect(kMinAccountAge, 18);
       expect(kMinOrganizerAge, 18);
     });
   });
