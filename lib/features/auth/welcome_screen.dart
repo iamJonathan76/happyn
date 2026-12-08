@@ -95,7 +95,7 @@ class WelcomeScreen extends ConsumerWidget {
 
 /// FR · EN, avant même d'avoir un compte.
 ///
-/// L'app suit la langue du téléphone ; mais à Ottawa–Gatineau, un téléphone
+/// L'app suit la langue du téléphone ; mais au Canada bilingue, un téléphone
 /// réglé en anglais n'en dit rien sur la langue préférée de la personne. Le
 /// choix fait ici est retenu et vaut pour toute l'app — les Réglages
 /// proposent le même.

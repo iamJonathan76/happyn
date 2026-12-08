@@ -1,7 +1,7 @@
 # HAPPYN
 
-Application mobile de découverte d'événements et de billetterie sécurisée pour
-la région **Ottawa-Gatineau**.
+Application mobile de découverte d'événements et de billetterie sécurisée,
+**partout au Canada** : la découverte se centre sur la ville de ton choix.
 
 > *More than events. A real community.*
 
