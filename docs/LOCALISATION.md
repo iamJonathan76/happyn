@@ -78,7 +78,7 @@ clé, avant d'envisager un service payant.
 
 Limites assumées : l'instance publique n'offre aucune garantie de service et
 demande un usage raisonnable, et la couverture est moins fine que Google sur
-les commerces. Pour des adresses postales à Ottawa-Gatineau, c'est suffisant.
+les commerces. Pour des adresses postales partout au Canada, c'est suffisant.
 
 Si un jour la qualité ne suffit plus, Google Places ou Mapbox se branchent au
 même endroit — mais ils facturent à la requête, et c'est le seul coût récurrent

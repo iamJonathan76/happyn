@@ -155,7 +155,7 @@ Reprendre exactement la charte de l'app (source :
   propre sur les réseaux
 - Favicon depuis le logo HAPPYN (`assets/icon/happyn.png` dans le repo)
 - Langue : **le site doit exister en français et en anglais** (marché
-  Ottawa-Gatineau bilingue). L'app l'est déjà. À minima : sélecteur de langue
+  canadien bilingue). L'app l'est déjà. À minima : sélecteur de langue
   sur l'interface du site. Les documents légaux restent en anglais pour
   l'instant (leur traduction est un travail juridique séparé).
 

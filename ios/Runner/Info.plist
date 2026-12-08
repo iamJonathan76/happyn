@@ -55,6 +55,8 @@
 	<string>HAPPYN needs camera access to scan event tickets at entry.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>HAPPYN uses your approximate location only to show events near you, and only while the app is open. It is sent to find nearby events, never saved, and never shown to anyone. You can pick a city by hand instead.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>HAPPYN uses your approximate location only to show events near you, and only while the app is open. It never tracks you in the background. You can pick a city by hand instead.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>HAPPYN needs access to your photos and videos so you can choose a profile picture, an event poster, or media to publish. Only the media you pick is uploaded.</string>
 	<key>UIApplicationSceneManifest</key>
