@@ -2885,4 +2885,78 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get financeVerified => 'Compte vérifié';
+
+  @override
+  String get financeReady => 'Prêt à recevoir tes versements.';
+
+  @override
+  String get financeHow => 'Comment fonctionnent les versements';
+
+  @override
+  String get financeHistory => 'Historique des versements';
+
+  @override
+  String get financePayouts => 'Versements';
+
+  @override
+  String get financeEmpty => 'Aucun versement pour le moment';
+
+  @override
+  String get financeEmptyBody =>
+      'Tes ventes de billets payants apparaîtront ici.';
+
+  @override
+  String get financeFreeNote =>
+      'Les événements gratuits ne génèrent aucun versement.';
+
+  @override
+  String get financeFreeRevenue =>
+      'Les réservations gratuites ne génèrent aucun revenu.';
+
+  @override
+  String get financeReserved => 'Billets réservés';
+
+  @override
+  String get financeEvents => 'Tes événements';
+
+  @override
+  String get financeNoPayout => 'Aucun montant à verser';
+
+  @override
+  String get financeNoHistory => 'Aucun historique de versement';
+
+  @override
+  String get financeHistoryEmptyBody =>
+      'Les versements terminés et annulés apparaîtront ici.';
+
+  @override
+  String get financeSchedule =>
+      'Le détail des versements apparaîtra après tes premières ventes payantes.';
+
+  @override
+  String financeEventStats(int tickets, int scanned) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tickets,
+      locale: localeName,
+      other: '$tickets billets',
+      one: '1 billet',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      scanned,
+      locale: localeName,
+      other: '$scanned entrées',
+      one: '1 entrée',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String get financeNoUpcoming => 'Aucun versement à venir';
+
+  @override
+  String get financeNoUpcomingBody =>
+      'Ton historique de versements reste disponible ci-dessus.';
 }

@@ -22,9 +22,9 @@ class OrganizerDashboardScreen extends ConsumerStatefulWidget {
 
 class _OrganizerDashboardScreenState
     extends ConsumerState<OrganizerDashboardScreen> {
-  DashboardRange _range = DashboardRange.month;
+  DashboardRange _range = DashboardRange.all;
 
-  static const _muted = AppColors.textMuted;
+  static final _muted = AppColors.textMed;
   static const _text2 = AppColors.textSecondary;
 
   String _money(int cents) =>
@@ -40,15 +40,22 @@ class _OrganizerDashboardScreenState
       appBar: AppBar(
         backgroundColor: AppColors.background,
         elevation: 0,
-        title: Text(l.dashTitle,
-            style: AppText.h2.copyWith(color: Colors.white)),
+        centerTitle: true,
+        title: Text(
+          l.dashTitle,
+          style: AppText.h2.copyWith(color: Colors.white),
+        ),
       ),
       body: async.when(
         loading: () => const Center(
-            child: CircularProgressIndicator(color: AppColors.lavender)),
+          child: CircularProgressIndicator(color: AppColors.lavender),
+        ),
         error: (e, _) => Center(
-            child: Text(l.errGeneric(e.toString()),
-                style: const TextStyle(color: _text2))),
+          child: Text(
+            l.errGeneric(e.toString()),
+            style: const TextStyle(color: _text2),
+          ),
+        ),
         data: (events) => _content(l, events),
       ),
     );
@@ -57,62 +64,96 @@ class _OrganizerDashboardScreenState
   Widget _content(AppLocalizations l, List<OrganizerEventStat> events) {
     final sold = events.fold<int>(0, (s, e) => s + e.ticketsSold);
     final scanned = events.fold<int>(0, (s, e) => s + e.scanned);
-    final net = events
-        .where((e) => e.isPaid)
-        .fold<int>(0, (s, e) => s + e.netCents);
+    final net = events.fold<int>(0, (s, e) => s + e.netCents);
     final rate = sold == 0 ? 0.0 : scanned / sold;
 
-    final payouts = events.where((e) => e.hasPayout).toList()
+    final payouts = events.where((e) => e.hasUpcomingPayout).toList()
       ..sort((a, b) => _payoutRank(a).compareTo(_payoutRank(b)));
-    final ranking = [...events]..sort((a, b) => b.netCents.compareTo(a.netCents));
+    final ranking = [...events]
+      ..sort((a, b) => b.netCents.compareTo(a.netCents));
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 6, 20, 36),
-      children: [
-        Text(l.dashSubtitle,
-            style: const TextStyle(color: _muted, fontSize: 12)),
-        const SizedBox(height: 16),
+    return RefreshIndicator(
+      onRefresh: () async {
+        ref.invalidate(organizerDashboardProvider(_range));
+        try {
+          await ref.read(organizerDashboardProvider(_range).future);
+        } catch (_) {}
+      },
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(
+          ((MediaQuery.sizeOf(context).width - 640) / 2).clamp(
+            20.0,
+            double.infinity,
+          ),
+          6,
+          ((MediaQuery.sizeOf(context).width - 640) / 2).clamp(
+            20.0,
+            double.infinity,
+          ),
+          36,
+        ),
+        children: [
+          _periodSelector(l),
+          const SizedBox(height: 22),
 
-        _periodSelector(l),
-        const SizedBox(height: 22),
+          if (events.isEmpty)
+            _empty(l)
+          else ...[
+            // Le revenu net domine ; billets vendus et entrées passent en
+            // dessous, au second plan.
+            _hero(l, net, sold, scanned),
+            const SizedBox(height: 20),
 
-        if (events.isEmpty)
-          _empty(l)
-        else ...[
-          // Le revenu net domine ; billets vendus et entrées passent en
-          // dessous, au second plan.
-          _hero(l, net, sold, scanned),
-          const SizedBox(height: 20),
+            _attendanceCard(l, rate, scanned, sold),
 
-          _attendanceCard(l, rate, scanned, sold),
+            if (payouts.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              _nextPayoutCard(l, payouts),
+            ],
 
-          if (payouts.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            _nextPayoutCard(l, payouts),
+            const SizedBox(height: 26),
+            Text(l.financeEvents, style: AppText.h2),
+            const SizedBox(height: 10),
+            _byEventCard(ranking),
+            if (events.every((e) => !e.isPaid && !e.hasPayout)) ...[
+              const SizedBox(height: 16),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.info_outline, size: 18, color: _text2),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      l.financeFreeRevenue,
+                      style: AppText.bodySm.copyWith(color: _text2),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ],
-
-          const SizedBox(height: 26),
-          _label(l.dashByEvent),
-          const SizedBox(height: 10),
-          _byEventCard(ranking),
         ],
-      ],
+      ),
     );
   }
 
   // ── Sélecteur de période (segmenté) ─────────────────────────────────────
 
   Widget _periodSelector(AppLocalizations l) => Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(
-            color: AppColors.cardDark,
-            borderRadius: BorderRadius.circular(999)),
-        child: Row(children: [
-          _seg(l.dashWeek, DashboardRange.week),
-          _seg(l.dashMonth, DashboardRange.month),
-          _seg(l.dashAll, DashboardRange.all),
-        ]),
-      );
+    padding: const EdgeInsets.all(4),
+    decoration: BoxDecoration(
+      color: AppColors.cardDark,
+      borderRadius: BorderRadius.circular(999),
+    ),
+    child: Row(
+      children: [
+        _seg(l.dashWeek, DashboardRange.week),
+        _seg(l.dashMonth, DashboardRange.month),
+        _seg(l.dashAll, DashboardRange.all),
+      ],
+    ),
+  );
 
   Widget _seg(String label, DashboardRange range) {
     final on = _range == range;
@@ -127,14 +168,17 @@ class _OrganizerDashboardScreenState
             color: on ? AppColors.primary : Colors.transparent,
             borderRadius: BorderRadius.circular(999),
           ),
-          child: Text(label,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                  color: on ? Colors.white : _text2,
-                  fontSize: 13,
-                  fontWeight: on ? FontWeight.w600 : FontWeight.w500)),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: on ? Colors.white : _text2,
+              fontSize: 13,
+              fontWeight: on ? FontWeight.w600 : FontWeight.w500,
+            ),
+          ),
         ),
       ),
     );
@@ -143,139 +187,175 @@ class _OrganizerDashboardScreenState
   // ── Hero : revenu net + stats secondaires ────────────────────────────────
 
   Widget _hero(AppLocalizations l, int net, int sold, int scanned) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(_money(net),
-                style: AppText.display
-                    .copyWith(fontSize: 40, color: Colors.white, height: 1.0)),
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(
+          _money(net),
+          style: AppText.display.copyWith(
+            fontSize: 40,
+            color: Colors.white,
+            height: 1.0,
           ),
-          const SizedBox(height: 4),
-          Text(l.dashNetRevenue,
-              style: const TextStyle(color: _muted, fontSize: 13)),
-          const SizedBox(height: 20),
-          Row(children: [
-            Expanded(child: _heroStat('$sold', l.dashTicketsSold)),
-            Expanded(child: _heroStat('$scanned', l.checkedInLabel)),
-          ]),
+        ),
+      ),
+      const SizedBox(height: 4),
+      Text(l.dashNetRevenue, style: TextStyle(color: _muted, fontSize: 13)),
+      const SizedBox(height: 20),
+      Row(
+        children: [
+          Expanded(child: _heroStat('$sold', l.financeReserved)),
+          Expanded(child: _heroStat('$scanned', l.checkedInLabel)),
         ],
-      );
+      ),
+    ],
+  );
 
   Widget _heroStat(String value, String label) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppText.h1.copyWith(color: Colors.white)),
-          const SizedBox(height: 2),
-          Text(label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: _muted, fontSize: 12)),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        value,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppText.h1.copyWith(color: Colors.white),
+      ),
+      const SizedBox(height: 2),
+      Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(color: _muted, fontSize: 12),
+      ),
+    ],
+  );
 
   // ── Présence ─────────────────────────────────────────────────────────────
 
   Widget _attendanceCard(
-      AppLocalizations l, double rate, int scanned, int sold) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-          color: AppColors.cardDark, borderRadius: BorderRadius.circular(16)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text('${(rate * 100).round()} %',
-                  style: AppText.h1.copyWith(color: Colors.white)),
-              Text(l.dashAttendanceRate,
-                  style: const TextStyle(color: _muted, fontSize: 11)),
-            ]),
-        const SizedBox(height: 10),
+    AppLocalizations l,
+    double rate,
+    int scanned,
+    int sold,
+  ) => Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: AppColors.cardDark,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: AppColors.border),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          spacing: 16,
+          runSpacing: 6,
+          children: [
+            Text(l.dashPresence, style: AppText.h4),
+            Text(
+              l.dashScannedOf(scanned, sold),
+              style: AppText.bodySm.copyWith(color: _text2),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
         ClipRRect(
           borderRadius: BorderRadius.circular(4),
           child: LinearProgressIndicator(
             value: rate.clamp(0.0, 1.0),
             minHeight: 6,
-            backgroundColor: Colors.white.withValues(alpha: 0.08),
+            backgroundColor: AppColors.textHigh.withValues(alpha: .08),
             valueColor: const AlwaysStoppedAnimation(AppColors.primary),
           ),
         ),
-        const SizedBox(height: 8),
-        Text(l.dashScannedOf(scanned, sold),
-            style: const TextStyle(color: _muted, fontSize: 10)),
-      ]),
-    );
-  }
+      ],
+    ),
+  );
 
   // ── Prochain versement (bloc prioritaire) ────────────────────────────────
 
-  Widget _nextPayoutCard(
-      AppLocalizations l, List<OrganizerEventStat> payouts) {
+  Widget _nextPayoutCard(AppLocalizations l, List<OrganizerEventStat> payouts) {
     final next = payouts.first;
     final (reason, reasonColor) = _payoutSubtitle(l, next);
     final dimmed = _isHold(next.payoutStatus) || next.payoutStatus == 'paid';
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-          color: AppColors.card, borderRadius: BorderRadius.circular(18)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _label(l.dashNextPayout),
-        const SizedBox(height: 10),
-        Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-          Expanded(
-            child: Text(_money(next.netCents),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.display.copyWith(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _label(l.dashNextPayout),
+          const SizedBox(height: 8),
+          Text(next.title, style: AppText.h4),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Text(
+                  _money(next.netCents),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.display.copyWith(
                     fontSize: 26,
-                    color: dimmed ? _text2 : Colors.white)),
+                    color: dimmed ? _text2 : Colors.white,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              _statusChip(l, next),
+            ],
           ),
-          const SizedBox(width: 10),
-          _statusChip(l, next),
-        ]),
-        if (reason.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Text(reason,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: reasonColor, fontSize: 12)),
+          if (reason.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(reason, style: TextStyle(color: reasonColor, fontSize: 12)),
+          ],
+          // Les autres versements en attente, sans les cacher mais discrets.
+          for (var i = 1; i < payouts.length; i++) ...[
+            Divider(color: Colors.white.withValues(alpha: 0.07), height: 22),
+            _payoutMiniRow(l, payouts[i]),
+          ],
         ],
-        // Les autres versements en attente, sans les cacher mais discrets.
-        for (var i = 1; i < payouts.length; i++) ...[
-          Divider(color: Colors.white.withValues(alpha: 0.07), height: 22),
-          _payoutMiniRow(l, payouts[i]),
-        ],
-      ]),
+      ),
     );
   }
 
   Widget _payoutMiniRow(AppLocalizations l, OrganizerEventStat e) {
     final (label, color) = _statusMeta(l, e);
     final dimmed = _isHold(e.payoutStatus) || e.payoutStatus == 'paid';
-    return Row(children: [
-      Expanded(
-        child: Text(e.title,
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            e.title,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-                color: Colors.white, fontSize: 13, fontWeight: FontWeight.w500)),
-      ),
-      const SizedBox(width: 8),
-      Text(label, style: TextStyle(color: color, fontSize: 11)),
-      const SizedBox(width: 10),
-      Text(_money(e.netCents),
-          style: TextStyle(
-              color: dimmed ? _text2 : Colors.white,
+              color: Colors.white,
               fontSize: 13,
-              fontWeight: FontWeight.w600)),
-    ]);
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Text(label, style: TextStyle(color: color, fontSize: 11)),
+        const SizedBox(width: 10),
+        Text(
+          _money(e.netCents),
+          style: TextStyle(
+            color: dimmed ? _text2 : Colors.white,
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
   }
 
   /// Pastille de statut : un mot, une couleur. Ambre pour les retenues, vert
@@ -285,11 +365,17 @@ class _OrganizerDashboardScreenState
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(999)),
-      child: Text(label,
-          style: TextStyle(
-              color: color, fontSize: 11, fontWeight: FontWeight.w700)),
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: TextStyle(
+          color: color,
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
     );
   }
 
@@ -298,8 +384,14 @@ class _OrganizerDashboardScreenState
         'paid' => (l.payoutStatusPaid, AppColors.green),
         'ready' => (l.payoutStateReady, AppColors.green),
         'scheduled' => (l.payoutStateWaiting, AppColors.lavender),
-        'counting' => (l.dashDaysShort(e.payoutDaysLeft ?? 0), AppColors.lavender),
-        _ => (l.payoutStateHeld, AppColors.amber),
+        'counting' => (
+          l.dashDaysShort(e.payoutDaysLeft ?? 0),
+          AppColors.lavender,
+        ),
+        'manual' ||
+        'no_scans' ||
+        'first_event' => (l.payoutStateHeld, AppColors.amber),
+        _ => (l.payoutStateWaiting, AppColors.lavender),
       };
 
   (String, Color) _payoutSubtitle(AppLocalizations l, OrganizerEventStat e) {
@@ -309,7 +401,7 @@ class _OrganizerDashboardScreenState
       case 'ready':
         return (l.dashPayoutReady, AppColors.green);
       case 'scheduled':
-        return (l.dashPayoutScheduled, _text2);
+        return (l.payoutAfterEvent, _text2);
       case 'no_scans':
         return (l.dashHoldNoScans, AppColors.amber);
       case 'first_event':
@@ -318,9 +410,10 @@ class _OrganizerDashboardScreenState
         return (l.dashHoldManual, AppColors.amber);
       case 'paid':
         return (
-          l.dashPaidOn(AppDates.dayMonthYear(
-              context, e.paidAt?.toIso8601String())),
-          AppColors.green
+          l.dashPaidOn(
+            AppDates.dayMonthYear(context, e.paidAt?.toIso8601String()),
+          ),
+          AppColors.green,
         );
       default:
         return ('', _text2);
@@ -330,89 +423,152 @@ class _OrganizerDashboardScreenState
   // ── Par événement (lignes séparées) ──────────────────────────────────────
 
   Widget _byEventCard(List<OrganizerEventStat> ranking) => Container(
-        decoration: BoxDecoration(
-            color: AppColors.cardDark, borderRadius: BorderRadius.circular(16)),
-        child: Column(children: [
-          for (var i = 0; i < ranking.length; i++) ...[
-            if (i > 0)
-              Divider(
-                  color: Colors.white.withValues(alpha: 0.06),
-                  height: 1,
-                  indent: 16,
-                  endIndent: 16),
-            _eventRow(ranking[i]),
-          ],
-        ]),
-      );
+    decoration: BoxDecoration(
+      color: AppColors.cardDark,
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: Column(
+      children: [
+        for (var i = 0; i < ranking.length; i++) ...[
+          if (i > 0)
+            Divider(
+              color: Colors.white.withValues(alpha: 0.06),
+              height: 1,
+              indent: 16,
+              endIndent: 16,
+            ),
+          _eventRow(ranking[i]),
+        ],
+      ],
+    ),
+  );
 
   Widget _eventRow(OrganizerEventStat e) {
     final l = AppLocalizations.of(context);
-    final (payoutLabel, payoutColor) =
-        e.isPaid ? _shortPayout(l, e) : (l.dashFree, _muted);
+    final free = !e.isPaid && !e.hasPayout;
+    final (payoutLabel, payoutColor) = e.hasPayout
+        ? _shortPayout(l, e)
+        : (l.financeNoPayout, _text2);
+    final placeholder = Container(
+      width: 52,
+      height: 56,
+      color: AppColors.card,
+      child: const Icon(Icons.event_outlined, color: AppColors.lavender),
+    );
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      child: Row(children: [
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(e.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600)),
-            const SizedBox(height: 3),
-            Text('${e.ticketsSold} · ${(e.attendanceRate * 100).round()} %',
-                style: const TextStyle(color: _muted, fontSize: 11)),
-          ]),
-        ),
-        const SizedBox(width: 12),
-        Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-          Text(e.isPaid ? _money(e.netCents) : l.dashFree,
-              style: TextStyle(
-                  color: e.isPaid ? AppColors.lavenderLight : _text2,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700)),
-          const SizedBox(height: 2),
-          Text(payoutLabel,
-              style: TextStyle(color: payoutColor, fontSize: 10)),
-        ]),
-      ]),
+      padding: const EdgeInsets.all(14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: e.imageUrl == null || e.imageUrl!.isEmpty
+                ? placeholder
+                : Image.network(
+                    e.imageUrl!,
+                    width: 52,
+                    height: 56,
+                    fit: BoxFit.cover,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, _, _) => placeholder,
+                  ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  e.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.h4,
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  l.financeEventStats(e.ticketsSold, e.scanned),
+                  style: AppText.small.copyWith(color: _text2),
+                ),
+                if (!free) ...[
+                  const SizedBox(height: 5),
+                  Text(
+                    '${_money(e.netCents)} · $payoutLabel',
+                    style: AppText.small.copyWith(color: payoutColor),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (free) ...[
+            const SizedBox(width: 8),
+            Flexible(
+              flex: 0,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.lavender),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  l.dashFree,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.small.copyWith(color: AppColors.lavenderLight),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 
   (String, Color) _shortPayout(AppLocalizations l, OrganizerEventStat e) {
     switch (e.payoutStatus) {
       case 'paid':
-        return (l.dashPayoutReady, AppColors.green); // déjà versé → libéré
+        return (l.payoutStatusPaid, AppColors.green);
       case 'ready':
         return (l.dashPayoutReady, AppColors.green);
       case 'counting':
         return (l.dashDaysShort(e.payoutDaysLeft ?? 0), _text2);
       case 'scheduled':
         return ('', _muted);
-      default:
+      case 'manual':
+      case 'no_scans':
+      case 'first_event':
         return (l.payoutStateHeld, AppColors.amber);
+      default:
+        return (l.payoutStateWaiting, AppColors.lavender);
     }
   }
 
-  Widget _label(String text) => Text(text.toUpperCase(),
-      style: const TextStyle(
-          color: _muted,
-          fontSize: 10,
-          letterSpacing: 0.8,
-          fontWeight: FontWeight.w600));
+  Widget _label(String text) => Text(
+    text.toUpperCase(),
+    style: TextStyle(
+      color: _muted,
+      fontSize: 10,
+      letterSpacing: 0.8,
+      fontWeight: FontWeight.w600,
+    ),
+  );
 
   Widget _empty(AppLocalizations l) => Padding(
-        padding: const EdgeInsets.only(top: 60),
-        child: Column(children: [
-          const Icon(Icons.insights_outlined, size: 40, color: _muted),
-          const SizedBox(height: 12),
-          Text(l.dashNoEvents,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: _text2, fontSize: 14)),
-        ]),
-      );
+    padding: const EdgeInsets.only(top: 60),
+    child: Column(
+      children: [
+        Icon(Icons.insights_outlined, size: 40, color: _muted),
+        const SizedBox(height: 12),
+        Text(
+          l.dashNoEvents,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: _text2, fontSize: 14),
+        ),
+      ],
+    ),
+  );
 
   // Ordre d'affichage des versements : ce qui bouge d'abord.
   int _payoutRank(OrganizerEventStat e) {

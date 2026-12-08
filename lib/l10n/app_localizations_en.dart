@@ -2853,4 +2853,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authHidePassword => 'Hide password';
+
+  @override
+  String get financeVerified => 'Account verified';
+
+  @override
+  String get financeReady => 'Ready to receive payouts.';
+
+  @override
+  String get financeHow => 'How payouts work';
+
+  @override
+  String get financeHistory => 'Payout history';
+
+  @override
+  String get financePayouts => 'Payouts';
+
+  @override
+  String get financeEmpty => 'No payouts yet';
+
+  @override
+  String get financeEmptyBody => 'Your paid ticket sales will appear here.';
+
+  @override
+  String get financeFreeNote => 'Free events do not generate payouts.';
+
+  @override
+  String get financeFreeRevenue => 'Free reservations generate no revenue.';
+
+  @override
+  String get financeReserved => 'Tickets reserved';
+
+  @override
+  String get financeEvents => 'Your events';
+
+  @override
+  String get financeNoPayout => 'No payout due';
+
+  @override
+  String get financeNoHistory => 'No payout history yet';
+
+  @override
+  String get financeHistoryEmptyBody =>
+      'Completed and cancelled payouts will appear here.';
+
+  @override
+  String get financeSchedule =>
+      'Payout details will appear once paid tickets sell.';
+
+  @override
+  String financeEventStats(int tickets, int scanned) {
+    String _temp0 = intl.Intl.pluralLogic(
+      tickets,
+      locale: localeName,
+      other: '$tickets tickets',
+      one: '1 ticket',
+    );
+    return '$_temp0 · $scanned checked in';
+  }
+
+  @override
+  String get financeNoUpcoming => 'No upcoming payouts';
+
+  @override
+  String get financeNoUpcomingBody =>
+      'Your payout history remains available above.';
 }

@@ -67,26 +67,33 @@ class OrganizerEventStat {
     );
   }
 
-  double get attendanceRate =>
-      ticketsSold == 0 ? 0 : scanned / ticketsSold;
+  double get attendanceRate => ticketsSold == 0 ? 0 : scanned / ticketsSold;
 
-  /// A un versement à suivre (payant, pas gratuit).
-  bool get hasPayout => isPaid && payoutStatus != 'none';
+  /// Un tarif payant ne prouve pas un encaissement : sans net disponible,
+  /// afficher une retenue ferait croire que de l’argent est bloqué.
+  /// Le montant du registre reste pertinent même si les tarifs ont changé.
+  bool get hasPayout => netCents > 0;
+
+  bool get hasUpcomingPayout => hasPayout && payoutStatus != 'paid';
 }
 
 final organizerDashboardProvider = FutureProvider.autoDispose
     .family<List<OrganizerEventStat>, DashboardRange>((ref, range) async {
-  final now = DateTime.now();
-  DateTime? from;
-  if (range == DashboardRange.week) from = now.subtract(const Duration(days: 7));
-  if (range == DashboardRange.month) from = now.subtract(const Duration(days: 30));
+      final now = DateTime.now();
+      DateTime? from;
+      if (range == DashboardRange.week) {
+        from = now.subtract(const Duration(days: 7));
+      }
+      if (range == DashboardRange.month) {
+        from = now.subtract(const Duration(days: 30));
+      }
 
-  final data = await Supabase.instance.client.rpc('organizer_dashboard', params: {
-    'p_from': from?.toUtc().toIso8601String(),
-    'p_to': null,
-  });
+      final data = await Supabase.instance.client.rpc(
+        'organizer_dashboard',
+        params: {'p_from': from?.toUtc().toIso8601String(), 'p_to': null},
+      );
 
-  return List<Map<String, dynamic>>.from(data as List)
-      .map(OrganizerEventStat.fromMap)
-      .toList();
-});
+      return List<Map<String, dynamic>>.from(
+        data as List,
+      ).map(OrganizerEventStat.fromMap).toList();
+    });

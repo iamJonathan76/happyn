@@ -5095,6 +5095,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide password'**
   String get authHidePassword;
+
+  /// No description provided for @financeVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Account verified'**
+  String get financeVerified;
+
+  /// No description provided for @financeReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to receive payouts.'**
+  String get financeReady;
+
+  /// No description provided for @financeHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How payouts work'**
+  String get financeHow;
+
+  /// No description provided for @financeHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout history'**
+  String get financeHistory;
+
+  /// No description provided for @financePayouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get financePayouts;
+
+  /// No description provided for @financeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No payouts yet'**
+  String get financeEmpty;
+
+  /// No description provided for @financeEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your paid ticket sales will appear here.'**
+  String get financeEmptyBody;
+
+  /// No description provided for @financeFreeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Free events do not generate payouts.'**
+  String get financeFreeNote;
+
+  /// No description provided for @financeFreeRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Free reservations generate no revenue.'**
+  String get financeFreeRevenue;
+
+  /// No description provided for @financeReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets reserved'**
+  String get financeReserved;
+
+  /// No description provided for @financeEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Your events'**
+  String get financeEvents;
+
+  /// No description provided for @financeNoPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'No payout due'**
+  String get financeNoPayout;
+
+  /// No description provided for @financeNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No payout history yet'**
+  String get financeNoHistory;
+
+  /// No description provided for @financeHistoryEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed and cancelled payouts will appear here.'**
+  String get financeHistoryEmptyBody;
+
+  /// No description provided for @financeSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout details will appear once paid tickets sell.'**
+  String get financeSchedule;
+
+  /// No description provided for @financeEventStats.
+  ///
+  /// In en, this message translates to:
+  /// **'{tickets, plural, =1{1 ticket} other{{tickets} tickets}} · {scanned} checked in'**
+  String financeEventStats(int tickets, int scanned);
+
+  /// No description provided for @financeNoUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming payouts'**
+  String get financeNoUpcoming;
+
+  /// No description provided for @financeNoUpcomingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payout history remains available above.'**
+  String get financeNoUpcomingBody;
 }
 
 class _AppLocalizationsDelegate
