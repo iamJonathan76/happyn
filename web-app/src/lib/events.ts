@@ -90,3 +90,46 @@ export function formatDate(iso: string | null): string {
 export function cityLine(e: HappynEvent): string {
   return [e.city, e.province].filter(Boolean).join(", ");
 }
+
+// Pastille de date des cartes de l'app (ex. « NOV / 30 »).
+export function dateBadge(iso: string | null): { month: string; day: string } | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return {
+    month: new Intl.DateTimeFormat("fr-CA", { month: "short" })
+      .format(d)
+      .replace(".", "")
+      .toUpperCase(),
+    day: new Intl.DateTimeFormat("fr-CA", { day: "numeric" }).format(d),
+  };
+}
+
+// Date longue avec heure de fin, façon carte d'infos de la fiche (l'app montre
+// « lun. 21 déc. 2026 · 14:30 » et « jusqu'à 17:30 »).
+export function dateTimeLine(iso: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const date = new Intl.DateTimeFormat("fr-CA", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(d);
+  const time = new Intl.DateTimeFormat("fr-CA", {
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(d);
+  return `${date} · ${time}`;
+}
+
+export function timeOnly(iso: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("fr-CA", {
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(d);
+}

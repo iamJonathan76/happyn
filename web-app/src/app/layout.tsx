@@ -36,7 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </header>
         <main className="flex-1">{children}</main>
-        <footer className="border-t border-white/10 mt-16">
+        {/* Sur mobile, la barre d'onglets tient le bas : on cache le pied. */}
+        <footer className="hidden md:block border-t border-white/10 mt-16">
           <div className="mx-auto max-w-5xl px-5 py-8 text-sm text-white/45">
             © {YEAR} HAPPYN
           </div>
