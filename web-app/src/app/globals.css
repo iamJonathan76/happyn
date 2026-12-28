@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Charte reprise de l'app (web/SPEC.md §5, lib/core/theme/app_colors.dart). */
+@theme {
+  --color-bg: #08080f;
+  --color-surface: #1a1535;
+  --color-primary: #7c3aed;
+  --color-accent: #ec4899;
+  --color-lavender: #a78bfa;
+  --color-lavender-light: #c4b5fd;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), sans-serif;
+}
+
+html {
+  background: var(--color-bg);
+  color: #fff;
+}
+
+body {
+  background: var(--color-bg);
+  color: #fff;
+  font-family: var(--font-sans);
+}
+
+/* Dégradé de marque, haut-gauche → bas-droite. */
+.brand-gradient {
+  background-image: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+}
+
+.brand-text {
+  background-image: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
