@@ -15,9 +15,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "HAPPYN — Découvre des événements près de toi",
+  title: "HAPPYN — Trouve les tiens. Vis l'instant.",
   description:
-    "Plus que des événements, une vraie communauté. Découvre, réserve ton billet et retrouve tes proches sur HAPPYN.",
+    "Des événements publics, des organisateurs et des lieux à retrouver depuis n'importe quel appareil. Réserve ton billet et retrouve les tiens sur HAPPYN.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               href="/"
               className="font-[family-name:var(--font-display)] text-xl font-extrabold tracking-tight"
             >
-              HAPPY<span className="brand-text">N</span>
+              HAPPY<span className="brand-accent">N</span>
             </Link>
             <span className="text-sm text-white/50">Bientôt sur iPhone et Android</span>
           </div>

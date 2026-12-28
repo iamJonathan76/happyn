@@ -18,13 +18,14 @@ export default async function HomePage() {
     <>
       <div className="mx-auto max-w-5xl px-5 pb-28 md:pb-12">
         <section className="pt-8 pb-6">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl sm:text-5xl font-extrabold leading-[1.05] max-w-2xl">
-            Découvre des événements{" "}
-            <span className="brand-text">près de toi.</span>
+          <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-6xl font-extrabold leading-[1.03] max-w-2xl">
+            Trouve les tiens.
+            <br />
+            <span className="brand-accent">Vis l&apos;instant.</span>
           </h1>
-          <p className="mt-3 text-white/60 max-w-lg">
-            Réserve ton billet en quelques secondes et retrouve tes proches sur
-            place.
+          <p className="mt-4 text-white/60 max-w-lg text-lg">
+            Des événements publics, des organisateurs et des lieux à retrouver
+            depuis n&apos;importe quel appareil.
           </p>
         </section>
 

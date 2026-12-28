@@ -81,7 +81,7 @@ export default async function EventPage({ params }: PageProps<"/e/[id]">) {
             className="w-full h-full object-cover"
           />
         ) : (
-          <div className="w-full h-full brand-gradient opacity-30" />
+          <div className="w-full h-full brand-solid opacity-25" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)] via-transparent to-transparent" />
         <Link
@@ -212,7 +212,7 @@ export default async function EventPage({ params }: PageProps<"/e/[id]">) {
           </div>
           <button
             disabled
-            className="flex-1 rounded-2xl brand-gradient py-3.5 font-semibold opacity-55 cursor-not-allowed"
+            className="flex-1 rounded-2xl brand-solid py-3.5 font-semibold opacity-55 cursor-not-allowed"
           >
             Réservation bientôt disponible
           </button>

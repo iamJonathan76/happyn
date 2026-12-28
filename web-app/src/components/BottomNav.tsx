@@ -21,7 +21,7 @@ export default function BottomNav() {
         <div className="flex justify-center">
           <span
             aria-disabled
-            className="-mt-6 grid place-items-center w-14 h-14 rounded-full brand-gradient shadow-lg shadow-fuchsia-900/40 opacity-90"
+            className="-mt-6 grid place-items-center w-14 h-14 rounded-full brand-solid shadow-lg shadow-violet-900/40"
           >
             <Plus size={26} strokeWidth={2.5} />
           </span>

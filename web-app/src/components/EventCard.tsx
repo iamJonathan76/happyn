@@ -30,7 +30,7 @@ export default function EventCard({ e }: { e: HappynEvent }) {
             className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
           />
         ) : (
-          <div className="w-full h-full brand-gradient opacity-30" />
+          <div className="w-full h-full brand-solid opacity-25" />
         )}
         {badge && (
           <div className="absolute top-3 left-3 bg-white text-black rounded-xl px-2.5 py-1.5 text-center leading-none shadow-lg">
