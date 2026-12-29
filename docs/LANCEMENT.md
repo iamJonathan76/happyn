@@ -30,6 +30,55 @@ Ce qui manque encore et **n'est pas du peaufinage**, vérifié dans le dépôt l
 
 ---
 
+## Parcours d’entrée — refonte du 2026-12-05
+
+Accueil, trois fiches d’onboarding et inscription e-mail reprennent la maquette
+validée : collage sport / musique / rencontres autour d’un café, logo HAPPYN
+original, fond sombre, actions violettes et libellés de champs permanents.
+Apple / Google / e-mail, barrière d’âge et acceptation des documents légaux
+conservent leur fonctionnement. Images de démonstration et polices embarquées
+avec leurs licences pour afficher le parcours sans téléchargement de médias.
+
+Vérifié : `flutter analyze` sans anomalie ; 12 tests de parcours FR/EN,
+formats 320×568, 390×844 et 1032×1376, texte normal et agrandi à 160 %,
+défilement avec clavier ; rendu de l’accueil lancé et inspecté sur simulateur
+iPhone 17. Les tests traversent les trois fiches, le choix d’authentification
+et le formulaire e-mail. Aucun compte réel créé pour cette vérification.
+Reste à confirmer sur téléphone physique et à inclure dans un prochain build
+TestFlight / App Store. Aucun envoi de build ni push git dans cette intervention.
+
+---
+
+## Versements et revenus — refonte du 2026-12-08
+
+Les deux pages reprennent la maquette validée : état bancaire compact, aide
+et historique en feuilles, revenus et réservations lisibles, vignettes par
+événement, badge Gratuit et explication des réservations sans revenu.
+Les trois périodes existantes restent disponibles et le tableau démarre sur Tout.
+
+Correction d’affichage partagée : `OrganizerEventStat.hasPayout` exige un net
+strictement positif provenant du registre. Proposer un tarif payant, sans
+argent disponible, ne suffit plus à afficher une retenue. Le bloc prochain
+versement exclut aussi les versements déjà payés. L’argent reste suivi si les
+tarifs de l’événement ont changé après une vente. Les contrôles de retenue,
+le registre serveur, les commissions et les règles de remboursement ne changent
+pas ; aucune migration ni opération Stripe n’est requise pour cette correction.
+L’historique conserve les versements payés, échoués, annulés et sans solde.
+
+Vérifié : analyse Flutter sans anomalie, 17 tests ciblés (FR/EN, 320×568,
+390×844, 1032×1376, texte agrandi, vrais fonds retenus, absence de ventes,
+remboursement total et historique), deux pages lancées et inspectées dans le
+simulateur iPhone 17 avec des données locales de démonstration. Captures dans
+`design/finance-2026-12-08/`. La suite complète donne 70 succès et un échec
+préexistant : `test/age_test.dart` attend encore 14 ans alors que
+`kMinAccountAge` vaut 18 depuis la décision du 2026-10-09 ; ces deux fichiers
+sont inchangés dans cette intervention. Reste à vérifier sur téléphone physique et à
+retester l’ouverture du vrai portail bancaire (l’erreur Stripe signalée
+séparément n’a pas été reproduite avec un compte réel). Aucun push, déploiement
+ou envoi de build dans cette intervention.
+
+---
+
 ## 0. Stratégie de lancement — app complète, validée par Apple, lancée à la main (décidé le 2026-11-16)
 
 *(Remplace l'idée « gratuit d'abord » du 2026-11-15, abandonnée : le drapeau
@@ -499,9 +548,13 @@ personne physique, c'est une responsabilité personnelle.
    (`--no-verify-jwt`), et **redéployer** `create-payment-intent` et
    `stripe-webhook`.
 5. **Ajouter les événements au webhook Stripe** : `charge.refunded`,
-   `charge.dispute.created`, `charge.dispute.closed` en plus de
-   `payment_intent.succeeded`. Sans eux, un remboursement ne serait pas déduit
-   du versement — donc versé deux fois.
+   `charge.dispute.created`, `charge.dispute.closed`, `charge.updated` en plus de
+   `payment_intent.succeeded`. Sans les trois premiers, un remboursement ne serait
+   pas déduit du versement — donc versé deux fois. Sans `charge.updated`, les
+   frais Stripe réels (disponibles seulement quand la `balance_transaction` est
+   prête, souvent après le premier webhook) ne sont jamais rattrapés : HAPPYN les
+   absorbe sur chaque vente au lieu de les retenir. Le code les gère déjà
+   (`stripe-webhook`, branche `charge.updated`), il ne manque QUE l'abonnement.
 6. ~~**Planifier `run-payouts`**~~ — **fait le 2026-10-16.** `pg_cron` appelle
    la tâche `happyn-payouts` chaque jour à 9 h 17 UTC via
    `private.run_payouts_tick()`, qui lit l'URL et le secret dans

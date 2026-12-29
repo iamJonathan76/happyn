@@ -22,9 +22,9 @@ Tu débloques la mise en ligne.
 ## 2. Le projet HAPPYN
 
 **HAPPYN** est une application mobile de découverte d'événements et de
-billetterie, ciblant la région **Ottawa-Gatineau** (marché bilingue
-français/anglais). Accroche officielle : *« More than events. A real
-community. »*
+billetterie pour le **marché canadien bilingue** (français/anglais) ; la
+découverte se centre sur la ville choisie. Accroche officielle : *« More than
+events. A real community. »*
 
 Deux piliers produit :
 - **Billetterie** — fonctionnelle et sécurisée aujourd'hui

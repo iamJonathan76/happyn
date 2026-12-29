@@ -13,11 +13,11 @@ si elle s'en écarte, c'est l'audio qui fait foi.
 ## 1. HAPPYN en une phrase
 
 Une app mobile gratuite (iPhone et Android) pour découvrir les événements
-d'Ottawa–Gatineau, réserver son billet en quelques secondes, entrer avec un
+autour de toi, réserver son billet en quelques secondes, entrer avec un
 billet impossible à copier, et revivre la soirée avec ceux qui y étaient.
 
 - **Slogan :** « Trouve les bons. Vis l'instant. » / « Find the ones. Be the moment. »
-- **Territoire :** Ottawa et Gatineau, rien d'autre (ni Montréal, ni Toronto).
+- **Territoire :** partout au Canada ; la découverte se centre sur la ville choisie.
 - **Public :** jeunes adultes qui sortent (18+), et les organisateurs
   d'événements.
 - **Langues :** français et anglais.
@@ -108,13 +108,13 @@ seulement et ne doivent **jamais** apparaître dans la vidéo.
 | 2 | 0:06–0:18 | Story qui disparaît, message « c'était hier 😭 », billet en capture transféré à trois personnes | « Les événements sont partout et nulle part : une story qui disparaît, un groupe dont tu n'as jamais entendu parler. Tu l'apprends le lendemain. Et quand tu trouves un billet, c'est une capture d'écran que n'importe qui peut copier. » | *Éparpillé. Raté. Copié.* |
 | 3 | 0:18–0:24 | Le téléphone posé, la ville la nuit | « Ce qu'on veut, c'est simple : savoir ce qui se passe près de chez nous, y aller sans stress, et retrouver ceux qui y étaient. » | — |
 | 4 | 0:24–0:28 | Logo sur fond violet | « Voici HAPPYN. » | *HAPPYN — Trouve les bons. Vis l'instant.* |
-| 5a | 0:28–0:34 | Écran d'accueil, catégories | « Tous les événements d'Ottawa–Gatineau, au même endroit. Tu choisis ton style, tu trouves ta soirée. » | — |
+| 5a | 0:28–0:34 | Écran d'accueil, catégories | « Tous les événements de ta ville, au même endroit. Tu choisis ton style, tu trouves ta soirée. » | — |
 | 5b | 0:34–0:37 | Appui sur « Acheter », paiement confirmé | « Tu réserves en quelques secondes. » | — |
 | 5c | 0:37–0:44 | Billet au QR qui se renouvelle, scan à l'entrée, validation verte | « Ton billet a un code qui change toutes les quelques secondes : une capture d'écran ne passe pas la porte. Le tien, si. » | — |
 | 5d | 0:44–0:47 | Carte « Léa t'a envoyé un billet » | « Et tu peux même offrir un billet à un ami. » | — |
 | 5e | 0:47–0:52 | Grille de Moments | « Après la soirée, les Moments : tu revis l'instant avec ceux qui étaient là. » | — |
 | 6 | 0:52–1:04 | Organisatrice : billets vendus, entrées scannées, note ★ 4,8 | « Tu organises ? Crée ton événement, vends tes billets, scanne à l'entrée. Des frais clairs, un versement 7 jours après l'événement, et des notes laissées uniquement par les gens qui étaient vraiment là. » | *Frais clairs · Versement en 7 jours · Avis vérifiés* |
-| 7 | 1:04–1:15 | La personne du début dans la foule, fondu sur le logo | « Moins de temps à chercher. Plus de temps à vivre. HAPPYN, gratuit sur iPhone et Android. » | *HAPPYN — Bientôt sur l'App Store et Google Play · Ottawa · Gatineau · 18+* |
+| 7 | 1:04–1:15 | La personne du début dans la foule, fondu sur le logo | « Moins de temps à chercher. Plus de temps à vivre. HAPPYN, gratuit sur iPhone et Android. » | *HAPPYN — Bientôt sur l'App Store et Google Play · Partout au Canada · 18+* |
 
 Les temps sont indicatifs. Le minutage réel vient de la voix off.
 
@@ -125,7 +125,7 @@ Les temps sont indicatifs. Le minutage réel vient de la voix off.
 - **Utiliser de vraies données** : pas de vrais événements, de vrais noms, de vraies photos de profil ni de captures de la vraie app.
 - **Inventer des chiffres** : rien comme « des milliers d'événements » ou « 10 000 utilisateurs ». On n'en a pas encore.
 - **Inventer des avis ou des notes présentés comme réels.** La note ★ 4,8 d'Inès est une simulation et doit le rester visiblement : on la montre dans l'interface, jamais comme un témoignage client.
-- **Promettre autre chose qu'Ottawa–Gatineau.**
+- **Restreindre la promesse à une seule région.** HAPPYN se centre sur la ville choisie, partout au Canada — ne pas enfermer le discours dans une ville.
 
 **Ce qu'il faut toujours faire :**
 - **Garder « 18+ »** visible à la fin.

@@ -6,9 +6,10 @@ Guide de l'équipe. À lire **entièrement** avant le premier commit.
 
 ## 1. Le projet en 30 secondes
 
-**HAPPYN** = application mobile de découverte et de billetterie d'événements
-(Ottawa-Gatineau). Deux piliers : la **billetterie sécurisée** (fonctionnelle) et
-la **communauté** (v2, pas encore construite).
+**HAPPYN** = application mobile de découverte et de billetterie d'événements,
+partout au Canada (la découverte se centre sur la ville choisie ; le domicile
+légal reste Ottawa). Deux piliers : la **billetterie sécurisée** (fonctionnelle)
+et la **communauté** (v2, pas encore construite).
 
 | Couche | Techno |
 |---|---|

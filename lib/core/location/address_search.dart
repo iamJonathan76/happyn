@@ -69,8 +69,8 @@ class CityResult {
 ///
 /// Gratuit, sans clé et sans compte de facturation — contrairement à Google
 /// Places, qui exige une carte bancaire et dont la clé finirait extractible
-/// dans l'APK. Pour des adresses civiques à Ottawa-Gatineau, la couverture
-/// suffit ; Photon est plus faible sur les noms de commerces.
+/// dans l'APK. La couverture des adresses civiques au Canada suffit ; Photon
+/// est plus faible sur les noms de commerces.
 ///
 /// L'instance publique n'offre aucune garantie de service et demande un usage
 /// raisonnable : d'où le délai de frappe et la limite de résultats ci-dessous.

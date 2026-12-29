@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Charte reprise de l'app (web/SPEC.md §5, lib/core/theme/app_colors.dart). */
+@theme {
+  --color-bg: #08080f;
+  --color-surface: #1a1535;
+  --color-primary: #7c3aed;
+  --color-accent: #ec4899;
+  --color-lavender: #a78bfa;
+  --color-lavender-light: #c4b5fd;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), sans-serif;
+}
+
+html {
+  background: var(--color-bg);
+  color: #fff;
+}
+
+body {
+  background: var(--color-bg);
+  color: #fff;
+  font-family: var(--font-sans);
+}
+
+/* Couleurs PLEINES de l'app, pas de dégradé : le violet HAPPYN porte les
+   actions (comme « Publier », « Modifier le profil » dans l'app), et la
+   lavande sert d'accent de texte. */
+.brand-solid {
+  background-color: var(--color-primary);
+}
+
+.brand-accent {
+  color: var(--color-lavender);
+}
